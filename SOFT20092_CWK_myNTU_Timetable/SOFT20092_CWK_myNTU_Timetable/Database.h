@@ -1,0 +1,24 @@
+#pragma once
+#include <iostream>
+#include <mysql_driver.h>
+#include <mysql_connection.h>
+#include <cppconn/prepared_statement.h>
+
+using namespace std;
+using namespace sql;
+
+class Database {
+public:
+	Database();
+	~Database();
+	int connectToDatabase();
+
+	bool userLogin(string user, string pass);
+	bool userLogout();
+
+	bool isAdmin(string user, string pass);
+
+	void enrollStudent(string firstname, string surname);
+};
+
+
