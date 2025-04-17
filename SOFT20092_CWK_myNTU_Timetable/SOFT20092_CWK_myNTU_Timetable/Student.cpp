@@ -4,6 +4,9 @@
 
 using namespace std;
 
+Student::Student() {
+
+}
 Student::Student(string firstname, string surname, string course, int day, int month, int year) :studentID(), username(), password() {
 	this->firstName = firstname;
 	this->surname = surname;
@@ -16,6 +19,7 @@ Student::~Student() {
 
 }
 
+//getters:
 string Student::getUsername() {
 	return username;
 }
@@ -29,6 +33,7 @@ string Student::getDOB() {
 	return dob;
 }
 
+//setters:
 void Student::setDOB(int day, int month, int year) {
 	dob = to_string(day) + '-' + to_string(month) + '-' + to_string(year);
 }

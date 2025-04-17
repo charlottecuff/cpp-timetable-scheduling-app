@@ -5,6 +5,8 @@
 
 #include <iostream>
 
+
+
 int main()
 {
     Database database;
@@ -12,9 +14,14 @@ int main()
 
     UI userInterface;
     userInterface.loginMenu();
-    if (userInterface.getUserAccountType() == 2) {
+    if (userInterface.getUserAccountType() == 2) {  
+        system("cls");
         userInterface.adminMenu();
     }
+    else if (userInterface.getUserAccountType() == 1) {
+        userInterface.studentMenu();
+    }
+   
 }
 
 

@@ -10,11 +10,11 @@ class Administrator :
 private:
     string userNameAd;
     string passwordAd;
-    bool loginSuccess;
-public:
+   public:
     Administrator();    //constructor
     ~Administrator();   //destructor
 
+ 
     void login(string username, string password);   //an example of polymorphism
     void logout();
 

@@ -19,6 +19,7 @@ private:
     string username;
     string password;
 public:
+    Student(); // defualt constructor
     Student(string firstname, string surname, string course, int day, int month, int year);
     ~Student();
 

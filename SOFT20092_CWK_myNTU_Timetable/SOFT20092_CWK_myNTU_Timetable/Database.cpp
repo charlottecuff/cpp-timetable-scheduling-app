@@ -4,6 +4,7 @@
 #include <mysql_driver.h>
 #include <mysql_connection.h>
 #include <cppconn/prepared_statement.h>
+#include <windows.h>  // For Sleep()
 
 using namespace std;
 using namespace sql;
@@ -56,8 +57,9 @@ bool Database::userLogin(string user, string pass) {
         // Select Database
         con->setSchema("COMP20121");
 
-        cout << "Connected to Database Successfully!" << endl;
-
+        //cout << "Connected to Database Successfully!" << endl;
+        std::cout << "CHECKING CREDENTIALS PLEASE WAIT ..." << std::endl;
+        Sleep(3000);
         // Create Query
         unique_ptr<PreparedStatement> pstmt(con->prepareStatement("SELECT * FROM Users WHERE Username = ? AND Password = ?"));
         pstmt->setString(1, user);
@@ -67,9 +69,11 @@ bool Database::userLogin(string user, string pass) {
         
         if (res->next()) {
             std::cout << "Login successful!" << std::endl;
+            Sleep(1000);
         }
         else {
             std::cout << "Invalid username or password." << std::endl;
+            return false;
         }
     }
     catch (SQLException& e) {
@@ -119,3 +123,5 @@ bool Database::isAdmin(string user, string pass) {
 
     return true;
 }
+
+//bool Data::

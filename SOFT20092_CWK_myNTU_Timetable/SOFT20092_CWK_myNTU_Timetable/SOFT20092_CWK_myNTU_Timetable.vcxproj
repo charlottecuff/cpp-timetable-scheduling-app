@@ -138,6 +138,7 @@
   <ItemGroup>
     <ClCompile Include="Administrator.cpp" />
     <ClCompile Include="Database.cpp" />
+    <ClCompile Include="Module.cpp" />
     <ClCompile Include="SOFT20092_CWK_myNTU_Timetable.cpp" />
     <ClCompile Include="Student.cpp" />
     <ClCompile Include="UI.cpp" />
