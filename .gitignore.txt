@@ -4,6 +4,10 @@
 *.suo
 *.VC.db
 *.VC.opendb
+*.db
+*.db-shm
+*.opendb
+*.vsidx
 
 # Build results
 [Bb]in/
@@ -41,3 +45,4 @@ Thumbs.db
 *.opensdf
 *.sdf
 *.cache
+*.ipch

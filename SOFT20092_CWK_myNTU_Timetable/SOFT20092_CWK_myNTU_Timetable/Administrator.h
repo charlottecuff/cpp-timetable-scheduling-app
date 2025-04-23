@@ -10,7 +10,7 @@ class Administrator :
 private:
     string userNameAd;
     string passwordAd;
-   public:
+public:
     Administrator();    //constructor
     ~Administrator();   //destructor
 
@@ -18,8 +18,11 @@ private:
     void login(string username, string password);   //an example of polymorphism
     void logout();
 
-    void enrollStudent(string firstname, string surname, string course, int day, int month, int year);
+    void enrollStudent( string firstname, string surname, string DOB, string year, string course);
     string assignStudentID();
+    void searchStudent(string studentID);
+    void deleteStudent(string studentID);
+
     void createCourse();
 
 

@@ -1,6 +1,7 @@
 #include "Database.h"
 
 #include <iostream>
+#include <mysqlx/xdevapi.h>
 #include <mysql_driver.h>
 #include <mysql_connection.h>
 #include <cppconn/prepared_statement.h>
@@ -64,6 +65,7 @@ bool Database::userLogin(string user, string pass) {
         unique_ptr<PreparedStatement> pstmt(con->prepareStatement("SELECT * FROM Users WHERE Username = ? AND Password = ?"));
         pstmt->setString(1, user);
         pstmt->setString(2, pass);
+        
 
         unique_ptr<sql::ResultSet> res(pstmt->executeQuery());
         
@@ -123,5 +125,71 @@ bool Database::isAdmin(string user, string pass) {
 
     return true;
 }
+bool Database::enrollStudent(string studentID, string firstname, string surname, string DOB, string year, string course) {
+    try {
+        //an updated way to excute SQL queries and connect to database using c++ connecter vesion 8+
+        // Connect to database
+        mysqlx::Session session("localhost", 33060, "user", "password");
+        mysqlx::Schema db = session.getSchema("COMP20121");
 
-//bool Data::
+        //added info into user account table first 
+        mysqlx::Table users = db.getTable("Users");
+        auto result = users.insert("firstname", "surname", "is_admin") // TODO: explain
+            .values(firstname, surname, 0)
+            .execute();
+
+        std::cout << "Added user account info:" << std::endl;
+        //getting the account_id to increment into the student table
+        int accID = result.getAutoIncrementValue(); // returns the last auto incremented value
+        
+        mysqlx::Table students = db.getTable("Students");
+        students.insert("account_id", "student_id", "firstname", "surname", "DOB", "year", "course")
+            .values(accID,studentID, firstname, surname, DOB, year, course)
+            .execute();
+        cout << "Added student to database" << endl;
+
+        session.close();
+    }
+    catch (const mysqlx::Error& err) {
+        std::cerr << "Error: " << err.what() << std::endl;
+    }
+}
+bool Database::deleteStudent(string studentID) {
+    try {
+        //an updated way to excute SQL queries and connect to database using c++ connecter vesion 8+
+        // Connect to database
+        mysqlx::Session session("localhost", 33060, "user", "password");
+        mysqlx::Schema db = session.getSchema("COMP20121");
+
+        //finding the account_id using the student_id
+        mysqlx::Table students = db.getTable("Student");
+        auto result = students.select("account_id")
+            .where("student_id = :sid") /*: sid is a named place holder in sql which
+            lets you safely insert a value without manually concatenating strings - prevents
+            sql injecttions*/
+            .bind("sid", studentID)
+            .execute();
+        if (result.count() == 0) {
+            cout << "Student not found." << endl;
+            return false;
+        }
+
+        int accountID = result.fetchOne()[0];
+
+            
+        // removing from the user table 
+         db.getTable("Users")
+            .remove()
+            .where("account_id = :accountID")
+            .bind("accountID", accountID)
+            .execute();
+
+         cout << "User and associated student record deleted successfully (CASCADE)." << endl;
+
+         session.close();
+         return true;
+    }
+    catch (const mysqlx::Error& err) {
+        std::cerr << "Error: " << err.what() << std::endl;
+    }
+}

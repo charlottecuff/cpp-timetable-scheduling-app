@@ -86,7 +86,7 @@ void UI::logout() {
 
 void UI::adminMenu() {
     HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE); //TODO: EXPLAIN THIS;
-    
+    char enroll = 'y';
     int option;
     cout << endl;
     cout << endl;
@@ -99,7 +99,7 @@ void UI::adminMenu() {
     cout << endl;
     SetConsoleTextAttribute(hConsole, 12); // changes text to red
     cout << "[PRESS 5] TO LOGOUT" << endl;
-    SetConsoleTextAttribute(hConsole, 7); //changes text to white
+    SetConsoleTextAttribute(hConsole, 7); // changes text to white
     cin >> option;
     switch (option)
     {
@@ -120,9 +120,17 @@ void UI::adminMenu() {
         case 1: 
             studentSearchUI();
             break;
-        case 2: 
-            enrollStudentUI();
-            break;
+        case 2:
+            while (enroll == 'y' || enroll == 'Y' || option == 2) {
+                enrollStudentUI();
+                cout << "would you like to enroll another student: ";
+                SetConsoleTextAttribute(hConsole, 12); // changes text to red
+                cout << "[Y/N]";
+                SetConsoleTextAttribute(hConsole, 7); // changes text to white
+                cin >> enroll;
+
+            }
+             break;
         case 3: 
             assignStudentToGroup();
             break;
@@ -163,9 +171,10 @@ void UI::studentSearchUI() {
 }
 void UI::enrollStudentUI() {
     bool validInput = false;
-    string firstname, surname, course, year;
-    int day, month, year;
-    char dash;
+    string firstname, surname, course, yearOfStudy, DOB;
+    string day, month, year;
+    char userDash;
+    const char dash='-';
     cout << endl;
     cout << "enroll student:" << endl;
     while (validInput == false) {
@@ -176,26 +185,52 @@ void UI::enrollStudentUI() {
         cin >> surname;
         cout << "please enter course: ";
         cin >> course;
-        cout << "please enter date of birth (dd-mm-yyyy):" << endl;
-        cin >> day >> dash >> month >> dash >> year;
-        cout << "please enter the year of study: (foundation,1,2,3 or Masters)" << endl;
-        cin >> year;
+        cout << "please enter date of birth (dd-mm-yyyy):";
+        cin >> DOB;
+
+        //DOB = year + "-" + month + "-"  + day; // how date types are stored in sql
+        //cout << DOB;
+        cout << "please enter the year of study: (foundation,1,2,3 or masters)" << endl;
+        cin >> yearOfStudy;
 
         //valid user input checks:
-        if (isOnlyLetters(firstname) && isOnlyLetters(surname) && isOnlyLetters(course)) {
-            
+
+        if (isOnlyLetters(firstname) && isOnlyLetters(surname) && isOnlyLetters(course)&& isValidDOB(day, month, year, dash)&& isValidYr(yearOfStudy)) {
+            validInput = true;
+            cout << "valid inputs!" << endl;
         }
         else {
             validInput = false;
+               cout << "invalid input(s). please try again:" << endl;
+               bool isFirstNameValid = isOnlyLetters(firstname);
+               bool isSurnameValid = isOnlyLetters(surname);
+               bool isCourseValid = isOnlyLetters(course);
+               bool isDOBValid = isValidDOB(day, month, year, dash);
+               bool isYearOfStudyValid = isValidYr(yearOfStudy);
+
+               cout << "Firstname valid: " << isFirstNameValid << endl;
+               cout << "Surname valid: " << isSurnameValid << endl;
+               cout << "Course valid: " << isCourseValid << endl;
+               cout << "DOB valid: " << isDOBValid << endl;
+               cout << "Year of study valid: " << isYearOfStudyValid << endl;
+
         }
     }
-    //TODO: input into DB
+    adminUser.enrollStudent(firstname, surname, DOB, yearOfStudy, course);
 }
 void UI::assignStudentToGroup() {
 
 }
 void UI::deleteStudentAccUI() {
+    HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+    string studentID;
 
+    SetConsoleTextAttribute(hConsole, 9); // changes text to light blue
+    cout << "DELETE STUDENT FROM SYSTEM" << endl;
+    SetConsoleTextAttribute(hConsole, 7); // changes text to white 
+    cout << "student ID: " << endl;
+    cin >> studentID;
+    adminUser.deleteStudent(studentID);
 }
 
 
@@ -225,8 +260,14 @@ bool UI::isOnlyLetters(string input) {
     return true;
 }
 bool UI::isValidYr(string input) {
-
+    if (input == "foundation" || input == "1" || input == "2" || input == "3" || input == "masters") return true;
 }
-bool UI::isValidDOB(string input) {
+bool UI::isValidDOB(string day, string month, string year, char dash) {
+    int dayInt = stoi(day), monthInt = stoi(month), yearInt = stoi(year);
+
+    if (yearInt < 1950 || yearInt > 2025) return true;
+    if (monthInt < 1 || monthInt > 12) return true;
+    if (dayInt < 1 || dayInt >31) return true;
+    if (dash == '-') return true;
 
 }
