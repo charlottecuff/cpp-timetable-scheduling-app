@@ -26,21 +26,21 @@ int Database::connectToDatabase() {
         // Select Database
         con->setSchema("COMP20121");
 
-        cout << "Connected to MySQL Database Successfully!" << endl;
+        //cout << "Connected to MySQL Database Successfully!" << endl;
 
         // Create Query
-        unique_ptr<PreparedStatement> pstmt(con->prepareStatement("SELECT 'Hello from MySQL!'"));
-        ResultSet* res = pstmt->executeQuery();
+        //unique_ptr<PreparedStatement> pstmt(con->prepareStatement("SELECT 'Hello from MySQL!'"));
+        //ResultSet* res = pstmt->executeQuery();
 
-        while (res->next()) {
-            cout << res->getString(1) << endl;
-        }
+        //while (res->next()) {
+        //    cout << res->getString(1) << endl;
+        //}
 
-        delete res;  // Free ResultSet
+        //delete res;  // Free ResultSet
 
     }
     catch (SQLException& e) {
-        cout << "ERROR: " << e.what() << endl;
+        std::cout << "ERROR: " << e.what() << endl;
         return 1;
     }
 
@@ -79,13 +79,74 @@ bool Database::userLogin(string user, string pass) {
         }
     }
     catch (SQLException& e) {
-        cout << "ERROR: " << e.what() << endl;
+        std::cout << "ERROR: " << e.what() << endl;
         return false;
     }
 
     return true;
 }
+bool Database::signUp(string user, string pass, string studentID) {
+    try {
+        //an updated way to excute SQL queries and connect to database using c++ connecter vesion 8+
+        // Connect to database
+        mysqlx::Session session("localhost", 33060, "user", "password");
+        mysqlx::Schema db = session.getSchema("COMP20121");
 
+        //find the account_id
+        mysqlx::Table students = db.getTable("Students");
+        auto result = students.select("account_id") // TODO: explain
+            .where("student_id = :studentID") 
+            .bind("studentID", studentID)
+            .execute();
+        if (result.count() == 0) {
+            std::cout << "Student not found." << endl;
+            return false;
+        }
+        mysqlx::Row row = result.fetchOne();
+        int accID = row[0]; 
+
+        /* updating the username and password into the correct row 
+        in the Users table */
+        mysqlx::Table users = db.getTable("Users");
+        users.update()
+            .set("username", user)
+            .set("password", pass)
+            .where("account_id = :accId")
+            .bind("accId", accID)
+            .execute();
+        session.close();
+    }
+    catch (const mysqlx::Error& err) {
+        std::cerr << "Error: " << err.what() << std::endl;
+    }
+}
+
+bool Database::isValidStudentID(string studentID) {
+    try {
+        //an updated way to excute SQL queries and connect to database using c++ connecter vesion 8+
+        // Connect to database
+        mysqlx::Session session("localhost", 33060, "user", "password");
+        mysqlx::Schema db = session.getSchema("COMP20121");
+
+        //searching for the studentID
+        mysqlx::Table students = db.getTable("Students");
+        auto result = students.select("student_id")
+            .where("student_id = :studentID") /* :studentID is a named place holder in sql which
+            lets you safely insert a value without manually concatenating strings - prevents
+            sql injecttions*/
+            .bind("studentID", studentID)
+            .execute();
+        if (result.count() == 0) {
+            std::cout << "Student not found." << endl;
+            return false;
+        }
+    }
+    catch (const mysqlx::Error& err) {
+        std::cerr << "Error: " << err.what() << std::endl;
+    }
+
+        return true;
+}
 bool Database::isAdmin(string user, string pass) {
     try {
         // Create MySQL Driver Instance
@@ -97,7 +158,7 @@ bool Database::isAdmin(string user, string pass) {
         // Select Database
         con->setSchema("COMP20121");
 
-        cout << "Connected to Database Successfully!" << endl;
+        std::cout << "Connected to Database Successfully!" << endl;
 
         // Create Query
         unique_ptr<PreparedStatement> pstmt(con->prepareStatement("SELECT is_admin FROM Users WHERE Username = ? AND Password = ?"));
@@ -108,7 +169,7 @@ bool Database::isAdmin(string user, string pass) {
 
         if (res->next()) {
             if (res->getInt("is_admin") == 1) {
-                cout << "verified admin " << endl;
+                std::cout << "verified admin " << endl;
 
                 return true;
             }
@@ -119,12 +180,13 @@ bool Database::isAdmin(string user, string pass) {
         
     }
     catch (SQLException& e) {
-        cout << "ERROR: " << e.what() << endl;
+        std::cout << "ERROR: " << e.what() << endl;
         return false;
     }
 
     return true;
 }
+
 bool Database::enrollStudent(string studentID, string firstname, string surname, string DOB, string year, string course) {
     try {
         //an updated way to excute SQL queries and connect to database using c++ connecter vesion 8+
@@ -146,7 +208,7 @@ bool Database::enrollStudent(string studentID, string firstname, string surname,
         students.insert("account_id", "student_id", "firstname", "surname", "DOB", "year", "course")
             .values(accID,studentID, firstname, surname, DOB, year, course)
             .execute();
-        cout << "Added student to database" << endl;
+        std::cout << "Added student to database" << endl;
 
         session.close();
     }
@@ -162,7 +224,7 @@ bool Database::deleteStudent(string studentID) {
         mysqlx::Schema db = session.getSchema("COMP20121");
 
         //finding the account_id using the student_id
-        mysqlx::Table students = db.getTable("Student");
+        mysqlx::Table students = db.getTable("Students");
         auto result = students.select("account_id")
             .where("student_id = :sid") /*: sid is a named place holder in sql which
             lets you safely insert a value without manually concatenating strings - prevents
@@ -170,7 +232,7 @@ bool Database::deleteStudent(string studentID) {
             .bind("sid", studentID)
             .execute();
         if (result.count() == 0) {
-            cout << "Student not found." << endl;
+            std::cout << "Student not found." << endl;
             return false;
         }
 
@@ -184,7 +246,7 @@ bool Database::deleteStudent(string studentID) {
             .bind("accountID", accountID)
             .execute();
 
-         cout << "User and associated student record deleted successfully (CASCADE)." << endl;
+         std::cout << "User and associated student record deleted successfully (CASCADE)." << endl;
 
          session.close();
          return true;

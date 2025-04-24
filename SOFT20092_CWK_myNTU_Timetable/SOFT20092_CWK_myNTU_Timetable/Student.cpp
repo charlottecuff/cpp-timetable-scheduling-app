@@ -1,4 +1,5 @@
 #include "Student.h"
+#include "Database.h"
 
 #include <iostream>
 
@@ -41,6 +42,27 @@ void Student::setStudentID(string ID) {
 	studentID = ID;
 }
 
+void Student::signUp(string username, string password) {
+	Database database;
+
+	if (database.signUp(studentID))
+		cout << "[successfully signed in]" << endl;
+	else
+		cout << "[unsuccessful] " << endl;
+
+}
+
 void Student::ShowTimeTable(string studentID, string course) {
 	//TODO::
+}
+
+bool Student::isvalidStudentID(string studentID) {
+	Database database;
+	
+	if (database.isValidStudentID(studentID)) return true;
+	else
+		SetConsoleTextAttribute(hConsole, 12); // changes text to red
+		std::cout << "student ID not found please try again:" << endl;
+		SetConsoleTextAttribute(hConsole, 7); // changes text to white
+
 }

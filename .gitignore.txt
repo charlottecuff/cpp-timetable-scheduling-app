@@ -8,6 +8,7 @@
 *.db-shm
 *.opendb
 *.vsidx
+*\DATABASE.ipch
 
 # Build results
 [Bb]in/
