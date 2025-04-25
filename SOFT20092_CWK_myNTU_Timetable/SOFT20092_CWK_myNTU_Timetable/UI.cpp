@@ -91,6 +91,7 @@ void UI::loginMenu() {
 
 
              } while (password != confirmedPassword);
+             studentUser.signUp(studentID, password);
                break;
         }
         }
@@ -233,12 +234,12 @@ void UI::enrollStudentUI() {
 
         //DOB = year + "-" + month + "-"  + day; // how date types are stored in sql
         //cout << DOB;
-        cout << "please enter the year of study: (foundation,1,2,3 or masters)" << endl;
+        cout << "please enter the year of study: (foundation,1,2,3 or masters)";
         cin >> yearOfStudy;
 
         //valid user input checks:
 
-        if (isOnlyLetters(firstname) && isOnlyLetters(surname) && isOnlyLetters(course)&& isValidDOB(day, month, year, dash)&& isValidYr(yearOfStudy)) {
+        if (isOnlyLetters(firstname) && isOnlyLetters(surname) && isOnlyLetters(course)&& isValidYr(yearOfStudy)) {
             validInput = true;
             cout << "valid inputs!" << endl;
         }
@@ -248,13 +249,13 @@ void UI::enrollStudentUI() {
                bool isFirstNameValid = isOnlyLetters(firstname);
                bool isSurnameValid = isOnlyLetters(surname);
                bool isCourseValid = isOnlyLetters(course);
-               bool isDOBValid = isValidDOB(day, month, year, dash);
+               //bool isDOBValid = isValidDOB(day, month, year, dash);
                bool isYearOfStudyValid = isValidYr(yearOfStudy);
 
                cout << "Firstname valid: " << isFirstNameValid << endl;
                cout << "Surname valid: " << isSurnameValid << endl;
                cout << "Course valid: " << isCourseValid << endl;
-               cout << "DOB valid: " << isDOBValid << endl;
+              // cout << "DOB valid: " << isDOBValid << endl;
                cout << "Year of study valid: " << isYearOfStudyValid << endl;
 
         }

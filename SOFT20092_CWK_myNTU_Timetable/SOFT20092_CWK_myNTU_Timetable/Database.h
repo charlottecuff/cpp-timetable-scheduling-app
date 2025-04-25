@@ -15,7 +15,7 @@ public:
 
 	bool userLogin(string user, string pass);
 	bool userLogout();
-	bool signUp(string user, string pass, string studentID);
+	bool signUp(string user, string pass);
 
 	bool isValidStudentID(string studentID);
 

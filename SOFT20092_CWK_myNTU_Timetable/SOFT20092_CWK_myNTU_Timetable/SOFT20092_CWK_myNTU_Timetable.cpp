@@ -11,6 +11,7 @@ int main()
 {
     Database database;
     database.connectToDatabase();
+    int back;
 
     UI userInterface;
     userInterface.loginMenu();
@@ -21,6 +22,7 @@ int main()
     else if (userInterface.getUserAccountType() == 1) {
         userInterface.studentMenu();
     }
+    
    
 }
 

@@ -85,7 +85,7 @@ bool Database::userLogin(string user, string pass) {
 
     return true;
 }
-bool Database::signUp(string user, string pass, string studentID) {
+bool Database::signUp(string user, string pass) {
     try {
         //an updated way to excute SQL queries and connect to database using c++ connecter vesion 8+
         // Connect to database
@@ -96,7 +96,7 @@ bool Database::signUp(string user, string pass, string studentID) {
         mysqlx::Table students = db.getTable("Students");
         auto result = students.select("account_id") // TODO: explain
             .where("student_id = :studentID") 
-            .bind("studentID", studentID)
+            .bind("studentID", user)
             .execute();
         if (result.count() == 0) {
             std::cout << "Student not found." << endl;

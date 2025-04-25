@@ -45,7 +45,7 @@ void Student::setStudentID(string ID) {
 void Student::signUp(string username, string password) {
 	Database database;
 
-	if (database.signUp(studentID))
+	if (database.signUp(username,password))
 		cout << "[successfully signed in]" << endl;
 	else
 		cout << "[unsuccessful] " << endl;
