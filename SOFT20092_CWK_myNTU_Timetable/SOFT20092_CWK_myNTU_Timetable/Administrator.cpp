@@ -63,6 +63,12 @@ string Administrator::assignStudentID() {
 }
 
 void Administrator::createCourse(string modules[6], string courseCode, string name, string courseLeader) {
+	Database database;
+
+	if (database.enrollStudent(assignStudentID(), firstname, surname, DOB, year, course))
+		cout << "[student enrollment successful]" << endl;
+	else
+		cout << "[unsuccessful] " << endl;
 
 }
 

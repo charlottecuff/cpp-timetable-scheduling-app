@@ -290,5 +290,22 @@ bool Database::getListOfCourse() {
 
 }
 bool Database::createCourse(string modules[6], string courseCode, string name, string courseLeader) {
-    
+    try {
+        //an updated way to excute SQL queries and connect to database using c++ connecter vesion 8+
+        // Connect to database
+        mysqlx::Session session("localhost", 33060, "user", "password");
+        mysqlx::Schema db = session.getSchema("COMP20121");
+
+       //inserting info into course table in the database:
+        mysqlx::Table students = db.getTable("Courses");
+        students.insert("course_code", "course_name", "course_leader", "module_1", "module_2", "module_3", "module_4", "module_5", "module_6")
+            .values(courseCode, name, courseLeader, modules[0], modules[1], modules[2], modules[3], modules[4], modules[5])
+            .execute();
+        std::cout << "Added course to database" << endl;
+
+        session.close();
+    }
+    catch (const mysqlx::Error& err) {
+        std::cerr << "Error: " << err.what() << std::endl;
+    }
 }
