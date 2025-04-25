@@ -22,6 +22,8 @@ public:
 	bool isAdmin(string user, string pass);
 	bool enrollStudent(string studentID, string firstname, string surname, string DOB, string year, string course);
 	bool deleteStudent(string StudentID);
+
+	bool getListOfCourse();
 };
 
 
