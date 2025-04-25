@@ -196,8 +196,8 @@ bool Database::enrollStudent(string studentID, string firstname, string surname,
 
         //added info into user account table first 
         mysqlx::Table users = db.getTable("Users");
-        auto result = users.insert("firstname", "surname", "is_admin") // TODO: explain
-            .values(firstname, surname, 0)
+        auto result = users.insert("firstname", "surname", "is_admin", "account_type") // TODO: explain
+            .values(firstname, surname, 0, "Student")
             .execute();
 
         std::cout << "Added user account info:" << std::endl;
@@ -254,4 +254,41 @@ bool Database::deleteStudent(string studentID) {
     catch (const mysqlx::Error& err) {
         std::cerr << "Error: " << err.what() << std::endl;
     }
+}
+
+bool Database::registerLecturer(string staffID, string firstname, string surname, string department, string email) {
+    try {
+        //an updated way to excute SQL queries and connect to database using c++ connecter vesion 8+
+        // Connect to database
+        mysqlx::Session session("localhost", 33060, "user", "password");
+        mysqlx::Schema db = session.getSchema("COMP20121");
+
+        //added info into user account table first 
+        mysqlx::Table users = db.getTable("Users");
+        auto result = users.insert("firstname", "surname", "is_admin", "account_type") // TODO: explain
+            .values(firstname, surname, 0, "Lecturer")
+            .execute();
+
+        std::cout << "Added user account info:" << std::endl;
+        //getting the account_id to increment into the lecturer table
+        int accID = result.getAutoIncrementValue(); // returns the last auto incremented value
+
+        mysqlx::Table students = db.getTable("Lecturer");
+        students.insert("account_id", "staff_id", "firstname", "surname", "department", "email")
+            .values(accID, staffID, firstname, surname, department, email)
+            .execute();
+        std::cout << "Added lecturer to database" << endl;
+
+        session.close();
+    }
+    catch (const mysqlx::Error& err) {
+        std::cerr << "Error: " << err.what() << std::endl;
+    }
+}
+
+bool Database::getListOfCourse() {
+
+}
+bool Database::createCourse(string modules[6], string courseCode, string name, string courseLeader) {
+    
 }

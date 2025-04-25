@@ -139,6 +139,7 @@
     <ClCompile Include="Administrator.cpp" />
     <ClCompile Include="Course.cpp" />
     <ClCompile Include="Database.cpp" />
+    <ClCompile Include="Lecturer.cpp" />
     <ClCompile Include="SOFT20092_CWK_myNTU_Timetable.cpp" />
     <ClCompile Include="Student.cpp" />
     <ClCompile Include="Timetable.cpp" />
@@ -149,6 +150,7 @@
     <ClInclude Include="Administrator.h" />
     <ClInclude Include="Course.h" />
     <ClInclude Include="Database.h" />
+    <ClInclude Include="Lecturer.h" />
     <ClInclude Include="Student.h" />
     <ClInclude Include="Timetable.h" />
     <ClInclude Include="UI.h" />

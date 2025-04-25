@@ -35,7 +35,7 @@ void UI::loginMenu() {
     cout << "welcome to myNTU timetable" << endl;
     SetConsoleTextAttribute(hConsole, 7); // changes text to white
     cout << endl;
-    cout << "[PRESS 1] for student login" << endl;
+    cout << "[PRESS 1] for student/staff login" << endl;
     cout << "[PRESS 2] for admin login" << endl;
     cin >> userAccountType;
     switch (userAccountType) {
@@ -46,7 +46,7 @@ void UI::loginMenu() {
         switch (option) {
         case 1: {
             SetConsoleTextAttribute(hConsole, 9); // changes text to light blue
-            cout << "STUDENT LOGIN:" << endl;
+            cout << "STUDENT/STAFF LOGIN:" << endl;
             SetConsoleTextAttribute(hConsole, 7); // changes text to light blue
             cout << endl;
 
@@ -210,6 +210,8 @@ void UI::adminMenu() {
     }
     //TODO:
 }
+
+//admin student UI features:
 void UI::studentSearchUI() {
 
 }

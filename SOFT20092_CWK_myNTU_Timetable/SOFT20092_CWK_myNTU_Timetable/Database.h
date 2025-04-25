@@ -23,7 +23,10 @@ public:
 	bool enrollStudent(string studentID, string firstname, string surname, string DOB, string year, string course);
 	bool deleteStudent(string StudentID);
 
+	bool registerLecturer(string staffID, string firstname, string surname, string department, string email);
+
 	bool getListOfCourse();
+	bool createCourse(string modules[6], string courseCode, string name, string courseLeader);
 };
 
 

@@ -23,6 +23,13 @@ private:
 		saturday,
 		sunday
 	};
+	 
+	enum timeOfDay {
+		NINE_AM =9,
+		TEN_AM =10,
+		ELEVEN_AM =11,
+		TWELTH_AM =12
+	};
 
 	Timetable();
 	~Timetable();

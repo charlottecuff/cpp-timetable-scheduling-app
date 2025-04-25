@@ -18,5 +18,6 @@ public:
 	//void adminLogin(string userName, string password);
 	void login(string userName, string password);
 	void logout();
+	void signUp(string userName, string password); //now i have to edit the database class to search the correct table
 };
 

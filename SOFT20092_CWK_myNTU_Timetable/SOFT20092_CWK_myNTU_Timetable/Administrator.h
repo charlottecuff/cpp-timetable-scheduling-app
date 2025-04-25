@@ -14,7 +14,11 @@ public:
     Administrator();    //constructor
     ~Administrator();   //destructor
 
- 
+    void getStudents();
+    void getStaff();
+    void getCourses();
+    void getCampusInfo();
+
     void login(string username, string password);   //an example of polymorphism
     void logout();
 
@@ -23,7 +27,10 @@ public:
     void searchStudent(string studentID);
     void deleteStudent(string studentID);
 
-    void createCourse();
+    void registerLecturer(string staffID, string firstname, string surname, string department, string email);
+    string assignStaffID();
+
+    void createCourse(string modules[6], string courseCode, string name, string courseLeader);
 
 
 };

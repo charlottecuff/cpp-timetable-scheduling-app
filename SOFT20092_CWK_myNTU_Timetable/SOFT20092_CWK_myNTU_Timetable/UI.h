@@ -18,10 +18,14 @@ public:
 
 	//admin UI
 	void adminMenu();
+	// admin student UI features:
 	void studentSearchUI();
 	void enrollStudentUI();
 	void assignStudentToGroup();
 	void deleteStudentAccUI();
+	// admin lecturer UI features:
+	void registerLecturer(string staffID, string firstname, string surname, string	department, string email);
+
 	//studentUI
 	void studentMenu();
 

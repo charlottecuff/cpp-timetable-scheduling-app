@@ -50,14 +50,40 @@ void Administrator::deleteStudent(string studentID) {
 
 }
 string Administrator::assignStudentID() {
-	string studentID, randString;
-	int randNum = rand() % 10; // random number between 0-9
+	string staffID, randString;
 
+	// Generate a random string of 8 digits
 	for (int i = 0; i < 8; ++i) {
+		int randNum = rand() % 10; // Generate random number between 0-9 in each iteration
 		randString += to_string(randNum);
 	}
-	return studentID = "N" + randString;
-}
-void Administrator::createCourse() {
 
+	// Add the prefix 'S' to the random string
+	return staffID = "S" + randString;
+}
+
+void Administrator::createCourse(string modules[6], string courseCode, string name, string courseLeader) {
+
+}
+
+void Administrator::registerLecturer(string staffID, string firstname, string surname, string department, string email) {
+	Database database;
+
+	if (database.enrollStudent(assignStaffID(), firstname, surname, department, email))
+		cout << "[successfully registered lecturer]" << endl;
+	else
+		cout << "[unsuccessful] " << endl;
+
+}
+string Administrator::assignStaffID() {
+	string staffID, randString;
+
+	// Generate a random string of 8 digits
+	for (int i = 0; i < 8; ++i) {
+		int randNum = rand() % 10; // Generate random number between 0-9 in each iteration
+		randString += to_string(randNum);
+	}
+
+	// Add the prefix 'S' to the random string
+	return staffID = "S" + randString;
 }
