@@ -16,6 +16,19 @@ Administrator::~Administrator() {
 
 }
 
+void Administrator::getStudents() {
+
+}
+void Administrator::getStaff() {
+
+}
+void Administrator::getCourses() {
+
+}
+void Administrator::getCampusInfo() {
+
+}
+
 void Administrator::login(string username, string password) {
 	Database database;
 	if (database.userLogin(username, password)&& database.isAdmin(username, password)) {
@@ -40,6 +53,13 @@ void Administrator::enrollStudent( string firstname, string surname, string DOB,
 	else 
 		cout << "[unsuccessful] " << endl;
 }
+void Administrator::searchStudent(string studentID) {
+
+
+}
+void Administrator::createStudentGroup(string name) {
+
+}
 void Administrator::deleteStudent(string studentID) {
 	Database database;
 
@@ -62,10 +82,10 @@ string Administrator::assignStudentID() {
 	return staffID = "S" + randString;
 }
 
-void Administrator::createCourse(string modules[6], string courseCode, string name, string courseLeader) {
+void Administrator::createCourse(string modules[6], string courseCode, string name, string courseLeader, string studentGroup) {
 	Database database;
 
-	if (database.enrollStudent(assignStudentID(), firstname, surname, DOB, year, course))
+	if (database.createCourse(modules, courseCode, name, courseLeader))
 		cout << "[student enrollment successful]" << endl;
 	else
 		cout << "[unsuccessful] " << endl;
@@ -75,7 +95,7 @@ void Administrator::createCourse(string modules[6], string courseCode, string na
 void Administrator::registerLecturer(string staffID, string firstname, string surname, string department, string email) {
 	Database database;
 
-	if (database.enrollStudent(assignStaffID(), firstname, surname, department, email))
+	if (database.registerLecturer(assignStaffID(), firstname, surname, department, email))
 		cout << "[successfully registered lecturer]" << endl;
 	else
 		cout << "[unsuccessful] " << endl;

@@ -309,3 +309,6 @@ bool Database::createCourse(string modules[6], string courseCode, string name, s
         std::cerr << "Error: " << err.what() << std::endl;
     }
 }
+bool Database::createTimetable() {
+
+}

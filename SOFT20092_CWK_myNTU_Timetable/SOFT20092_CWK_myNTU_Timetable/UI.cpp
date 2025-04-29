@@ -27,6 +27,9 @@ UI::~UI() {
 int UI::getUserAccountType() {
     return userAccountType;
 }
+void UI::setUserAccountType(int newUserAccountType) {
+    userAccountType = newUserAccountType;
+}
 
 void UI::loginMenu() {
     int option;
@@ -37,9 +40,14 @@ void UI::loginMenu() {
     cout << endl;
     cout << "[PRESS 1] for student/staff login" << endl;
     cout << "[PRESS 2] for admin login" << endl;
+    cout << "[PRESS 3] to quit" << endl;
     cin >> userAccountType;
-    switch (userAccountType) {
-    case 1: {
+   
+   
+}
+void UI::studentStaffLogin() {
+    int option;
+    string username, password, confirmedPassword, studentID = "";
         cout << "[PRESS 1] to sign:" << endl;
         cout << "[PRESS 2 ] to create an account:" << endl;
         cin >> option;
@@ -68,61 +76,58 @@ void UI::loginMenu() {
             SetConsoleTextAttribute(hConsole, 7); // changes text to light blue
             cout << endl;
 
-             do{
+            do {
                 cout << "StudentID: ";
                 cin >> studentID;
-             } while (studentUser.isvalidStudentID(studentID) == false);
-            
-             SetConsoleTextAttribute(hConsole, 9); // changes text to light blue
-             cout << "Your username is ["+studentID+"]" << endl;
-             SetConsoleTextAttribute(hConsole, 7); // changes text to light blue
+            } while (studentUser.isvalidStudentID(studentID) == false);
 
-             do {
-                 cout << "Please decide password: ";
-                 cin >> password;
-                 cout << "please confirm password: ";
-                 cin >> confirmedPassword;
-                                  
-                 if (password != confirmedPassword) {
-                     SetConsoleTextAttribute(hConsole, 12); // changes text to red
-                     cout << "passwords do not match try again!" << endl;
-                     SetConsoleTextAttribute(hConsole, 7); // changes text to white
-                 }
+            SetConsoleTextAttribute(hConsole, 9); // changes text to light blue
+            cout << "Your username is [" + studentID + "]" << endl;
+            SetConsoleTextAttribute(hConsole, 7); // changes text to light blue
+
+            do {
+                cout << "Please decide password: ";
+                cin >> password;
+                cout << "please confirm password: ";
+                cin >> confirmedPassword;
+
+                if (password != confirmedPassword) {
+                    SetConsoleTextAttribute(hConsole, 12); // changes text to red
+                    cout << "passwords do not match try again!" << endl;
+                    SetConsoleTextAttribute(hConsole, 7); // changes text to white
+                }
 
 
-             } while (password != confirmedPassword);
-             studentUser.signUp(studentID, password);
-               break;
+            } while (password != confirmedPassword);
+            studentUser.signUp(studentID, password);
+            break;
         }
         }
-        break;
-    }
-    case 2: {
-        SetConsoleTextAttribute(hConsole, 9); // changes text to light blue
-        cout << "ADMIN LOGIN:" << endl;
-        SetConsoleTextAttribute(hConsole, 7); // changes text to light blue
+}
+void UI::adminLogin() {
+    string username, password;
+    SetConsoleTextAttribute(hConsole, 9); // changes text to light blue
+    cout << "ADMIN LOGIN:" << endl;
+    SetConsoleTextAttribute(hConsole, 7); // changes text to light blue
+    cout << endl;
+    while (adminUser.getLoginSuccessResult() == false) {
+        string loginStatus;
+        cout << "Username: ";
+        cin >> username;
         cout << endl;
-        while (adminUser.getLoginSuccessResult() == false) {
-            string loginStatus;
-            cout << "Username: ";
-            cin >> username;
-            cout << endl;
-            cout << "password: ";
-            cin >> password;
-            adminUser.login(username, password);
-            loginStatus = adminUser.getLoginSuccessResult();
-        }
-        break;
+        cout << "password: ";
+        cin >> password;
+        adminUser.login(username, password);
+        loginStatus = adminUser.getLoginSuccessResult();
     }
-    }
-
 }
 void UI::logout() {
     system("cls");
+    setUserAccountType(0);
     loginMenu();
 }
 
-void UI::adminMenu() {
+int UI::adminMainMenu() {
     HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE); //TODO: EXPLAIN THIS;
     char enroll = 'y';
     int option;
@@ -142,73 +147,36 @@ void UI::adminMenu() {
     cout << "[PRESS 5] TO LOGOUT" << endl;
     SetConsoleTextAttribute(hConsole, 7); // changes text to white
     cin >> option;
-    switch (option)
-    {
-    case 1: {
-        cout << endl;
-        SetConsoleTextAttribute(hConsole, 9); // changes text to light blue
-        cout << "select one of the following:" << endl;
-        SetConsoleTextAttribute(hConsole, 7); // changes text to light blue
-        cout << endl;
-        cout << "[PRESS 1] student search:" << endl;
-        cout << "[PRESS 2] enroll student;" << endl;
-        cout << "[PRESS 3] assign student to group:" << endl;
-        cout << "[PRESS 4] to delete student account:" << endl;
-        cout << endl;
-        SetConsoleTextAttribute(hConsole, 12); // changes text to red
-        cout << "[PRESS 5] TO LOGOUT" << endl;
-        SetConsoleTextAttribute(hConsole, 7); //changes text to white
-        cin >> option;
-        //student search:
-        switch (option) {
-        case 1: 
-            studentSearchUI();
-            break;
-        case 2:
-            while (enroll == 'y' || enroll == 'Y' || option == 2) {
-                enrollStudentUI();
-                cout << "would you like to enroll another student: ";
-                SetConsoleTextAttribute(hConsole, 12); // changes text to red
-                cout << "[Y/N]";
-                SetConsoleTextAttribute(hConsole, 7); // changes text to white
-                cin >> enroll;
+    return option;
+   
+}
+void UI::adminStudentMenu() {
+    int option;
+    SetConsoleTextAttribute(hConsole, 9); // changes text to light blue
+    cout << "STUDENT MENU:" << endl;
+    cout << "select one of the following:" << endl;
+    SetConsoleTextAttribute(hConsole, 7); // changes text to white
+    cout << endl;
+    cout << "[PRESS 1] student search:" << endl;
+    cout << "[PRESS 2] enroll student:" << endl;
+    cout << "[PRESS 3] create student group:" << endl;
+    cout << "[PRESS 4] assign student to group:" << endl;
+    cout << "[PRESS 5] to delete student account:" << endl;
+    cout << endl;
+    SetConsoleTextAttribute(hConsole, 12); // changes text to red
+    cout << "[PRESS 6] TO LOGOUT" << endl;
+    SetConsoleTextAttribute(hConsole, 7); //changes text to white
+    cin >> option;
 
-            }
-             break;
-        case 3: 
-            assignStudentToGroup();
-            break;
-        case 4: 
-            deleteStudentAccUI();
-            break;
-        case 5: 
-            logout();
-            break;
-        default:
-            cout << "Invalid option. Try again." << endl;
-            break;
-        }
-    }
-    case 2: {
-        break;
-    }
-    case 3: {
-        break;
-    }
-    case 4: {
-        break;
-    }
-    case 5: {
-        logout();
-        break;
-    }
-    default: {
-        cout << "Invalid option. Try again." << endl;
-        break;
-    }
-      
-    }
-    //TODO:
+}
+void UI::adminCourseMenu() {
+
+}
+void UI::adminStaffMenu() {
+
+}
+void UI::adminCampusMenu() {
+
 }
 
 //admin student UI features:
@@ -264,6 +232,25 @@ void UI::enrollStudentUI() {
     }
     adminUser.enrollStudent(firstname, surname, DOB, yearOfStudy, course);
 }
+void UI::createStudentGroup() {
+    string name, studentID;
+    char option;
+    SetConsoleTextAttribute(hConsole, 9); // changes text to light blue
+    cout << "CREATE STUDENT GROUP: " << endl;
+     SetConsoleTextAttribute(hConsole, 7); // changes text to white
+     cout << "Student group name: ";
+     cin >> name;
+     adminUser.createStudentGroup(name);
+     cout << "Would you like to assign students to this group [y/n] :";
+     cin >> option;
+     while (option == 'y' || option == 'Y') {
+         cout << "Please enter a studentID: ";
+         cin >> studentID;
+         cout << "Would you like to assign students to this group [y/n] :";
+         cin >> option;
+     }
+
+}
 void UI::assignStudentToGroup() {
 
 }
@@ -279,21 +266,41 @@ void UI::deleteStudentAccUI() {
     adminUser.deleteStudent(studentID);
 }
 
+// amdin lecture UI feature:
+void UI::registerLecturer(string staffID, string firstname, string surname, string department, string email) {
+
+}
+
+//admin course UI feature:
+void UI::createCourse() {
+
+}
+
+// admin timetable UI feature:
+void UI::createTimetable() {
+
+}
 
 void UI::studentMenu() {
     const int columnWidth = 12;
+    
+  
+        std::string daysOfWeek[] = {
+       "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
+        };
 
-    std::string daysOfWeek[] = {
-        "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
-    };
+        std::cout << "+------------+------------+------------+------------+------------+------------+------------+\n";
+        for (const std::string& day : daysOfWeek) {
+            std::cout << "| " << std::setw(columnWidth - 2) << std::left << day;
+        }
+        std::cout << "|\n";
+        std::cout << "+------------+------------+------------+------------+------------+------------+------------+\n";
 
-    std::cout << "+------------+------------+------------+------------+------------+------------+------------+\n";
-    for (const std::string& day : daysOfWeek) {
-        std::cout << "| " << std::setw(columnWidth - 2) << std::left << day;
-    }
-    std::cout << "|\n";
-    std::cout << "+------------+------------+------------+------------+------------+------------+------------+\n";
-
+        SetConsoleTextAttribute(hConsole, 12); // changes text to red
+        cout << "[PRESS 5] TO LOGOUT" << endl;
+        SetConsoleTextAttribute(hConsole, 7); //changes text to white
+    
+   
 }
 
 //valid user input checks:

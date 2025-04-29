@@ -27,6 +27,9 @@ public:
 
 	bool getListOfCourse();
 	bool createCourse(string modules[6], string courseCode, string name, string courseLeader);
+
+	bool createTimetable();
 };
+
 
 

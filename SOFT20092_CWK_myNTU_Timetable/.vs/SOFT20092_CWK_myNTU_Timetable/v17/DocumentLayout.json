@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|solutionrelative:SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Database.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|solutionrelative:SOFT20092_CWK_myNTU_Timetable\\Database.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
@@ -11,16 +15,36 @@
       "RelativeMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|solutionrelative:SOFT20092_CWK_myNTU_Timetable\\Database.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Administrator.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|solutionrelative:SOFT20092_CWK_myNTU_Timetable\\Administrator.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Administrator.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|solutionrelative:SOFT20092_CWK_myNTU_Timetable\\Administrator.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\UI.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|solutionrelative:SOFT20092_CWK_myNTU_Timetable\\UI.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\UI.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|solutionrelative:SOFT20092_CWK_myNTU_Timetable\\UI.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Administrator.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|solutionrelative:SOFT20092_CWK_myNTU_Timetable\\Administrator.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Timetable.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|solutionrelative:SOFT20092_CWK_myNTU_Timetable\\Timetable.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Course.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|solutionrelative:SOFT20092_CWK_myNTU_Timetable\\Course.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Timetable.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|solutionrelative:SOFT20092_CWK_myNTU_Timetable\\Timetable.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Course.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|solutionrelative:SOFT20092_CWK_myNTU_Timetable\\Course.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Student.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
@@ -39,32 +63,8 @@
       "RelativeMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|solutionrelative:SOFT20092_CWK_myNTU_Timetable\\Student.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Timetable.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|solutionrelative:SOFT20092_CWK_myNTU_Timetable\\Timetable.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\UI.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|solutionrelative:SOFT20092_CWK_myNTU_Timetable\\UI.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Lecturer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|solutionrelative:SOFT20092_CWK_myNTU_Timetable\\Lecturer.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\UI.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|solutionrelative:SOFT20092_CWK_myNTU_Timetable\\UI.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Course.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|solutionrelative:SOFT20092_CWK_myNTU_Timetable\\Course.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Timetable.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|solutionrelative:SOFT20092_CWK_myNTU_Timetable\\Timetable.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{3B610269-7444-47F5-B9E4-FD0AF2062986}|SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.vcxproj|solutionrelative:SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -74,92 +74,118 @@
       "DocumentGroups": [
         {
           "DockedWidth": 221,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "Course.cpp",
-              "DocumentMoniker": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Course.cpp",
-              "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\Course.cpp",
-              "ToolTip": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Course.cpp",
-              "RelativeToolTip": "SOFT20092_CWK_myNTU_Timetable\\Course.cpp",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAABAAAAAnAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-04-25T12:00:40.159Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "Student.cpp",
-              "DocumentMoniker": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Student.cpp",
-              "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\Student.cpp",
-              "ToolTip": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Student.cpp",
-              "RelativeToolTip": "SOFT20092_CWK_myNTU_Timetable\\Student.cpp",
-              "ViewState": "AQIAAAoAAAAAAAAAAAAAADIAAAAkAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-04-23T14:49:43.744Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Database.cpp",
-              "DocumentMoniker": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Database.cpp",
-              "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\Database.cpp",
-              "ToolTip": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Database.cpp",
-              "RelativeToolTip": "SOFT20092_CWK_myNTU_Timetable\\Database.cpp",
-              "ViewState": "AQIAABgBAAAAAAAAAAAgwC8BAAAiAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-04-11T12:46:55.375Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
               "Title": "UI.cpp",
               "DocumentMoniker": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\UI.cpp",
               "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\UI.cpp",
               "ToolTip": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\UI.cpp",
               "RelativeToolTip": "SOFT20092_CWK_myNTU_Timetable\\UI.cpp",
-              "ViewState": "AQIAABYAAAAAAAAAAAAAABgBAAAAAAAA",
+              "ViewState": "AQIAABQAAAAAAAAAAAAAADoBAAAEAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2025-03-10T16:59:32.357Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 7,
+              "Title": "Timetable.cpp",
+              "DocumentMoniker": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Timetable.cpp",
+              "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\Timetable.cpp",
+              "ToolTip": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Timetable.cpp",
+              "RelativeToolTip": "SOFT20092_CWK_myNTU_Timetable\\Timetable.cpp",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABQAAAAkAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-04-25T12:07:11.052Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "Administrator.cpp",
               "DocumentMoniker": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Administrator.cpp",
               "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\Administrator.cpp",
               "ToolTip": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Administrator.cpp",
               "RelativeToolTip": "SOFT20092_CWK_myNTU_Timetable\\Administrator.cpp",
-              "ViewState": "AQIAAA4AAAAAAAAAAAAAAEUAAAACAAAA",
+              "ViewState": "AQIAADcAAAAAAAAAAAD4v1EAAAAUAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2025-04-24T12:48:27.292Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "SOFT20092_CWK_myNTU_Timetable.cpp",
-              "DocumentMoniker": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.cpp",
-              "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.cpp",
-              "ToolTip": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.cpp",
-              "RelativeToolTip": "SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.cpp",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAABMAAAAiAAAA",
+              "DocumentIndex": 1,
+              "Title": "Database.cpp",
+              "DocumentMoniker": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Database.cpp",
+              "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\Database.cpp",
+              "ToolTip": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Database.cpp",
+              "RelativeToolTip": "SOFT20092_CWK_myNTU_Timetable\\Database.cpp",
+              "ViewState": "AQIAAAUAAAAAAAAAAAAQwDkBAAABAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-04-16T12:19:13.42Z",
+              "WhenOpened": "2025-04-11T12:46:55.375Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Course.cpp",
+              "DocumentMoniker": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Course.cpp",
+              "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\Course.cpp",
+              "ToolTip": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Course.cpp",
+              "RelativeToolTip": "SOFT20092_CWK_myNTU_Timetable\\Course.cpp",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA0AAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-04-25T12:00:40.159Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Student.cpp",
+              "DocumentMoniker": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Student.cpp",
+              "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\Student.cpp",
+              "ToolTip": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Student.cpp",
+              "RelativeToolTip": "SOFT20092_CWK_myNTU_Timetable\\Student.cpp",
+              "ViewState": "AQIAAAoAAAAAAAAAAAAAADMAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-04-23T14:49:43.744Z",
               "EditorCaption": ""
             }
           ]
         },
         {
           "DockedWidth": 179,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 0,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "SOFT20092_CWK_myNTU_Timetable.cpp",
+              "DocumentMoniker": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.cpp",
+              "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.cpp",
+              "ToolTip": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.cpp*",
+              "RelativeToolTip": "SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable.cpp*",
+              "ViewState": "AQIAAAsAAAAAAAAAAAAAACgAAAAjAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-04-16T12:19:13.42Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "UI.h",
+              "DocumentMoniker": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\UI.h",
+              "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\UI.h",
+              "ToolTip": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\UI.h",
+              "RelativeToolTip": "SOFT20092_CWK_myNTU_Timetable\\UI.h",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABIAAAATAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-03-10T16:59:46.806Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Document",
               "DocumentIndex": 3,
@@ -168,40 +194,40 @@
               "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\Administrator.h",
               "ToolTip": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Administrator.h",
               "RelativeToolTip": "SOFT20092_CWK_myNTU_Timetable\\Administrator.h",
-              "ViewState": "AQIAABEAAAAAAAAAAAAAACAAAABdAAAA",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABwAAAAnAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2025-04-25T13:41:08.416Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "Lecturer.h",
-              "DocumentMoniker": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Lecturer.h",
-              "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\Lecturer.h",
-              "ToolTip": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Lecturer.h",
-              "RelativeToolTip": "SOFT20092_CWK_myNTU_Timetable\\Lecturer.h",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAABEAAAAYAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-04-25T13:22:04.059Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "Database.h",
               "DocumentMoniker": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Database.h",
               "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\Database.h",
               "ToolTip": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Database.h",
               "RelativeToolTip": "SOFT20092_CWK_myNTU_Timetable\\Database.h",
-              "ViewState": "AQIAAAMAAAAAAAAAAAAAABkAAABqAAAA",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAB8AAAACAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2025-04-22T10:02:45.657Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 9,
+              "Title": "Timetable.h",
+              "DocumentMoniker": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Timetable.h",
+              "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\Timetable.h",
+              "ToolTip": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Timetable.h",
+              "RelativeToolTip": "SOFT20092_CWK_myNTU_Timetable\\Timetable.h",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABEAAAAKAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-04-25T12:07:25.001Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
               "Title": "Course.h",
               "DocumentMoniker": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Course.h",
               "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\Course.h",
@@ -214,33 +240,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "Timetable.h",
-              "DocumentMoniker": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Timetable.h",
-              "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\Timetable.h",
-              "ToolTip": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Timetable.h",
-              "RelativeToolTip": "SOFT20092_CWK_myNTU_Timetable\\Timetable.h",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAABoAAAAPAAAA",
+              "DocumentIndex": 12,
+              "Title": "Lecturer.h",
+              "DocumentMoniker": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Lecturer.h",
+              "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\Lecturer.h",
+              "ToolTip": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Lecturer.h",
+              "RelativeToolTip": "SOFT20092_CWK_myNTU_Timetable\\Lecturer.h",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABEAAAAYAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-04-25T12:07:25.001Z",
+              "WhenOpened": "2025-04-25T13:22:04.059Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "UI.h",
-              "DocumentMoniker": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\UI.h",
-              "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\UI.h",
-              "ToolTip": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\UI.h",
-              "RelativeToolTip": "SOFT20092_CWK_myNTU_Timetable\\UI.h",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAABoAAABpAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-03-10T16:59:46.806Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 14,
               "Title": "Student.h",
               "DocumentMoniker": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Student.h",
               "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\Student.h",
@@ -253,7 +266,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 13,
               "Title": "User.h",
               "DocumentMoniker": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\User.h",
               "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\User.h",
@@ -266,7 +279,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 15,
               "Title": "Lecturer.cpp",
               "DocumentMoniker": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Lecturer.cpp",
               "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\Lecturer.cpp",
@@ -275,19 +288,6 @@
               "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2025-04-25T13:22:20.418Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "Timetable.cpp",
-              "DocumentMoniker": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Timetable.cpp",
-              "RelativeDocumentMoniker": "SOFT20092_CWK_myNTU_Timetable\\Timetable.cpp",
-              "ToolTip": "C:\\Users\\asus\\Documents\\GitHub\\SOFT20091_CWK\\SOFT20092_CWK_myNTU_Timetable\\SOFT20092_CWK_myNTU_Timetable\\Timetable.cpp",
-              "RelativeToolTip": "SOFT20092_CWK_myNTU_Timetable\\Timetable.cpp",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-04-25T12:07:11.052Z",
               "EditorCaption": ""
             }
           ]

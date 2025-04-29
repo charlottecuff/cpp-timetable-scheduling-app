@@ -12,15 +12,75 @@ int main()
     Database database;
     database.connectToDatabase();
     int back;
+    bool runProgram = true;
+    bool logout = false;
+    int logoutStatus;
+
 
     UI userInterface;
     userInterface.loginMenu();
-    if (userInterface.getUserAccountType() == 2) {  
-        system("cls");
-        userInterface.adminMenu();
-    }
-    else if (userInterface.getUserAccountType() == 1) {
-        userInterface.studentMenu();
+    while (runProgram == true) {
+        switch (userInterface.getUserAccountType()) {
+        case 1: {
+            system("cls");
+            userInterface.studentStaffLogin();
+             while (logout == false) {
+                userInterface.studentMenu();
+                cin >> logoutStatus;
+                if (logoutStatus == 5) logout = true;
+            }
+             userInterface.logout();
+
+            break;
+        }
+        case 2: {
+            system("cls");
+            userInterface.adminLogin();
+            while (logout == false) {
+                int adminChoice = userInterface.adminMainMenu();
+                switch (adminChoice)
+                {
+                case 1: {
+                    system("cls");
+                    userInterface.adminStudentMenu();
+                    break;
+                }
+                case 2: {
+
+                }
+                case 3: {
+
+                }
+                case 4: {
+
+                }
+                case 5: {
+                    logout = true;
+                    break;      
+                }
+                default:
+                    cout << "Invalid option. Try again." << endl;
+                    break;
+                }
+
+
+            }
+            userInterface.logout();
+
+            
+            
+            break;
+        }
+        case 3: {
+            runProgram = false;
+            break;
+        }
+        default:
+            cout << "Invalid option. Try again." << endl;
+            break;
+        }
+
+
     }
     
    

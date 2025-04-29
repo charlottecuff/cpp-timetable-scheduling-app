@@ -11,20 +11,35 @@ public:
 	~UI();
 	//getters:
 	int getUserAccountType();
+	void setUserAccountType(int newUserAccountType);
 
 
 	void loginMenu();
+	void studentStaffLogin();
+	void adminLogin();
 	void logout();
 
 	//admin UI
-	void adminMenu();
+	int adminMainMenu();
+	void adminStudentMenu();
+	void adminCourseMenu();
+	void adminStaffMenu();
+	void adminCampusMenu();
+
+
 	// admin student UI features:
 	void studentSearchUI();
 	void enrollStudentUI();
+	void createStudentGroup();
 	void assignStudentToGroup();
 	void deleteStudentAccUI();
 	// admin lecturer UI features:
 	void registerLecturer(string staffID, string firstname, string surname, string	department, string email);
+	//admin course UI
+	void createCourse();
+	// admin timetable UI
+	void createTimetable();
+
 
 	//studentUI
 	void studentMenu();

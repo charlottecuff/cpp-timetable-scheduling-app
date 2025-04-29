@@ -26,11 +26,13 @@ public:
     string assignStudentID();
     void searchStudent(string studentID);
     void deleteStudent(string studentID);
+    void createStudentGroup(string name);
+    void assignStudentToGroup();
 
     void registerLecturer(string staffID, string firstname, string surname, string department, string email);
     string assignStaffID();
 
-    void createCourse(string modules[6], string courseCode, string name, string courseLeader);
+    void createCourse(string modules[6], string courseCode, string name, string courseLeader, string studentGroup);
 
 
 };
