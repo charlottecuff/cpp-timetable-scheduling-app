@@ -25,20 +25,24 @@ public:
 	void adminCourseMenu();
 	void adminStaffMenu();
 	void adminCampusMenu();
+	void adminTimetableMenu();
 
 
 	// admin student UI features:
 	void studentSearchUI();
 	void enrollStudentUI();
-	void createStudentGroup();
-	void assignStudentToGroup();
-	void deleteStudentAccUI();
+	void createStudentGroup(); //TODO:
+	void assignStudentToGroup(); //TODO:
+	void deleteStudentAccUI();  //TODO:
+
 	// admin lecturer UI features:
-	void registerLecturer(string staffID, string firstname, string surname, string	department, string email);
+	void registerLecturer();
+	
 	//admin course UI
-	void createCourse();
+	void createCourse(); //TODO:
+	
 	// admin timetable UI
-	void createTimetable();
+	void createTimetable(); //TODO:
 
 
 	//studentUI

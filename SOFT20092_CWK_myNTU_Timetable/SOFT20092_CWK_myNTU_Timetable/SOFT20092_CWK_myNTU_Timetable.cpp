@@ -27,7 +27,7 @@ int main()
              while (logout == false) {
                 userInterface.studentMenu();
                 cin >> logoutStatus;
-                if (logoutStatus == 5) logout = true;
+                if (logoutStatus == 6) logout = true;
             }
              userInterface.logout();
 
@@ -46,15 +46,26 @@ int main()
                     break;
                 }
                 case 2: {
-
+                    system("cls");
+                    userInterface.adminCourseMenu();
+                    break;
                 }
                 case 3: {
-
+                    system("cls");
+                    userInterface.adminStaffMenu();
+                    break;
                 }
                 case 4: {
-
+                    system("cls");
+                    userInterface.adminCampusMenu();
+                    break;
                 }
                 case 5: {
+                    system("cls");
+                    userInterface.adminTimetableMenu();
+                    break;
+                }
+                case 6: {
                     logout = true;
                     break;      
                 }
@@ -62,13 +73,8 @@ int main()
                     cout << "Invalid option. Try again." << endl;
                     break;
                 }
-
-
             }
-            userInterface.logout();
-
-            
-            
+            userInterface.logout();            
             break;
         }
         case 3: {
@@ -79,8 +85,6 @@ int main()
             cout << "Invalid option. Try again." << endl;
             break;
         }
-
-
     }
     
    

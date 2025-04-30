@@ -1,9 +1,10 @@
-﻿  SOFT20092_CWK_myNTU_Timetable.cpp
-C:\Users\asus\Documents\GitHub\SOFT20091_CWK\SOFT20092_CWK_myNTU_Timetable\SOFT20092_CWK_myNTU_Timetable\SOFT20092_CWK_myNTU_Timetable.cpp(14,9): warning C4101: 'back': unreferenced local variable
+﻿  UI.cpp
+C:\Users\asus\Documents\GitHub\SOFT20091_CWK\SOFT20092_CWK_myNTU_Timetable\SOFT20092_CWK_myNTU_Timetable\UI.cpp(35,9): warning C4101: 'option': unreferenced local variable
+C:\Users\asus\Documents\GitHub\SOFT20091_CWK\SOFT20092_CWK_myNTU_Timetable\SOFT20092_CWK_myNTU_Timetable\UI.cpp(278,10): warning C4101: 'userDash': unreferenced local variable
   Generating code
-  1 of 672 functions ( 0.1%) were compiled, the rest were copied from previous compilation.
+  0 of 676 functions ( 0.0%) were compiled, the rest were copied from previous compilation.
     0 functions were new in current compilation
-    0 functions had inline decision re-evaluated but remain unchanged
+    25 functions had inline decision re-evaluated but remain unchanged
   Finished generating code
   SOFT20092_CWK_myNTU_Timetable.vcxproj -> C:\Users\asus\Documents\GitHub\SOFT20091_CWK\SOFT20092_CWK_myNTU_Timetable\x64\Release\SOFT20092_CWK_myNTU_Timetable.exe
   'pwsh.exe' is not recognized as an internal or external command,

@@ -54,6 +54,22 @@ void Administrator::enrollStudent( string firstname, string surname, string DOB,
 		cout << "[unsuccessful] " << endl;
 }
 void Administrator::searchStudent(string studentID) {
+	Database database;
+
+	if (database.studentSearch(studentID))
+		cout << "[student found]" << endl;
+	else
+		cout << "[unsuccessful] " << endl;
+
+
+}
+void Administrator::editStudent(string studentID, string firstname, string surname, string DOB, string year, string course) {
+	Database database;
+
+	if (database.editStudent(studentID, firstname, surname, DOB, year, course))
+		cout << "[successfully edited student]" << endl;
+	else
+		cout << "[unsuccessful] " << endl;
 
 
 }
@@ -79,7 +95,12 @@ string Administrator::assignStudentID() {
 	}
 
 	// Add the prefix 'S' to the random string
-	return staffID = "S" + randString;
+	staffID = "S" + randString;
+	return staffID;
+}
+string Administrator::assignStaffEmail(string firstname, string surname) {
+	string email = firstname + "." + surname + "@my.ntu.ac.uk";
+	return email;
 }
 
 void Administrator::createCourse(string modules[6], string courseCode, string name, string courseLeader, string studentGroup) {

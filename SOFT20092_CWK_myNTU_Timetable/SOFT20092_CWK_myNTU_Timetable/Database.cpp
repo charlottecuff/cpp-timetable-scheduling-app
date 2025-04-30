@@ -255,6 +255,47 @@ bool Database::deleteStudent(string studentID) {
         std::cerr << "Error: " << err.what() << std::endl;
     }
 }
+bool Database::studentSearch(string studentID) {
+    //an updated way to excute SQL queries and connect to database using c++ connecter vesion 8+
+       // Connect to database
+    try{
+        mysqlx::Session session("localhost", 33060, "user", "password");
+        mysqlx::Schema db = session.getSchema("COMP20121");
+
+        //finding student using their ID
+        mysqlx::Table students = db.getTable("Students");
+        mysqlx::RowResult result = students
+            .select("student_id", "firstname", "surname", "DOB", "year", "course")
+            .where("student_id = :id")
+            .bind("id", studentID)
+            .execute();
+        if (result.count() == 0) {
+            std::cout << "Student not found." << endl;
+            return false;
+        }
+        else {
+            for (mysqlx::Row row : result) {
+                std::cout << "ID: " << row[0].get<std::string>() << "\n"
+                    << "First Name: " << row[1].get<std::string>() << "\n"
+                    << "Surname: " << row[2].get<std::string>() << "\n"
+                    << "DOB: " << row[3].get<std::string>() << "\n"
+                    << "Year: " << row[4].get<std::string>() << "\n"
+                    << "Course: " << row[5].get<std::string>() << std::endl;
+            }
+        }
+
+
+     
+          session.close();
+        return true;
+    }
+    catch (const mysqlx::Error& err) {
+    std::cerr << "Error: " << err.what() << std::endl;
+    }
+}
+bool Database::editStudent(string studentID, string correction) {
+
+}
 
 bool Database::registerLecturer(string staffID, string firstname, string surname, string department, string email) {
     try {
