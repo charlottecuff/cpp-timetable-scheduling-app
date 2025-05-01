@@ -20,14 +20,14 @@ int main()
     UI userInterface;
     userInterface.loginMenu();
     while (runProgram == true) {
-        switch (userInterface.getUserAccountType()) {
+        switch (userInterface.loginMenu()) {
         case 1: {
             system("cls");
             userInterface.studentStaffLogin();
              while (logout == false) {
                 userInterface.studentMenu();
                 cin >> logoutStatus;
-                if (logoutStatus == 6) logout = true;
+                if (logoutStatus == 2) logout = true;
             }
              userInterface.logout();
 

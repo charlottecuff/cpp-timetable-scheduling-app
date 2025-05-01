@@ -14,7 +14,7 @@ public:
 	void setUserAccountType(int newUserAccountType);
 
 
-	void loginMenu();
+	int loginMenu();
 	void studentStaffLogin();
 	void adminLogin();
 	void logout();

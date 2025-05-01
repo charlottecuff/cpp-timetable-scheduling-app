@@ -31,7 +31,7 @@ void UI::setUserAccountType(int newUserAccountType) {
     userAccountType = newUserAccountType;
 }
 
-void UI::loginMenu() {
+int UI::loginMenu() {
     int option;
     string username, password, confirmedPassword, studentID = "";
     SetConsoleTextAttribute(hConsole, 9); // changes text to light blue
@@ -44,8 +44,8 @@ void UI::loginMenu() {
     SetConsoleTextAttribute(hConsole, 12); // changes text to red
     cout << "[PRESS 3] TO QUIT" << endl;
     SetConsoleTextAttribute(hConsole, 7); // changes text to white
-    cin >> userAccountType;
-   
+    cin >> option;
+    return option;
 }
 void UI::studentStaffLogin() {
     int option;

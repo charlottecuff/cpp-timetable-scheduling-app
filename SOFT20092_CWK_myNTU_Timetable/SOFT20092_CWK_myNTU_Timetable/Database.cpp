@@ -293,8 +293,39 @@ bool Database::studentSearch(string studentID) {
     std::cerr << "Error: " << err.what() << std::endl;
     }
 }
-bool Database::editStudent(string studentID, string correction) {
+bool Database::editStudent(string studentID, string newFirstname, string newSurname, string newDOB, string newYear, string newCourse) {
+    try {
+        // Connect to MySQL
+        mysqlx::Session session("localhost", 33060, "root", "yourpassword", "COMP20121");
 
+        // Get schema and table
+        mysqlx::Schema db = session.getSchema("COMP20121");
+        mysqlx::Table students = db.getTable("Students");
+
+        // updateing the student infor
+        mysqlx::Result result = students
+            .update()
+            .set("firstname", newFirstname)
+            .set("surname", newSurname)
+            .set("DOB", newDOB)
+            .set("year", newYear)
+            .set("course", newCourse)
+            .where("student_id = :id")
+            .bind("id", studentID)
+            .execute();
+
+        if (result.getAffectedItemsCount() == 0) {
+            std::cout << "No student found with ID: " << studentID << std::endl;
+        }
+        else {
+            std::cout << "Student with ID " << studentID << " updated successfully." << std::endl;
+        }
+
+        session.close();
+    }
+    catch (const mysqlx::Error& err) {
+        std::cerr << "MySQL error: " << err.what() << std::endl;
+    }
 }
 
 bool Database::registerLecturer(string staffID, string firstname, string surname, string department, string email) {
@@ -332,7 +363,8 @@ bool Database::getListOfCourse() {
 }
 bool Database::createCourse(string modules[6], string courseCode, string name, string courseLeader) {
     try {
-        //an updated way to excute SQL queries and connect to database using c++ connecter vesion 8+
+        //an updated way to excute SQL
+        //  queries and connect to database using c++ connecter vesion 8+
         // Connect to database
         mysqlx::Session session("localhost", 33060, "user", "password");
         mysqlx::Schema db = session.getSchema("COMP20121");
