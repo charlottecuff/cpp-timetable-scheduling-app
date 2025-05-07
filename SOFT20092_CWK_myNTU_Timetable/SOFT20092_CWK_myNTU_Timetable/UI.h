@@ -14,7 +14,7 @@ public:
 	void setUserAccountType(int newUserAccountType);
 
 
-	int loginMenu();
+	void loginMenu();
 	void studentStaffLogin();
 	void adminLogin();
 	void logout();
@@ -33,16 +33,36 @@ public:
 	void enrollStudentUI();
 	void createStudentGroup(); //TODO:
 	void assignStudentToGroup(); //TODO:
-	void deleteStudentAccUI();  //TODO:
+	void deleteStudentAccUI();  
+	void editStudentAccUI();
+	void displayAllStudentsUI();
 
 	// admin lecturer UI features:
-	void registerLecturer();
+	void registerLecturerUI();
+	void displayAllStaffUI();
+	void editStaffUI();
+	void deleteStaffUI();
 	
 	//admin course UI
-	void createCourse(); //TODO:
+	void createCourseUI(); 
+	void displayAllCoursesUI();
+	void deleteCourseUI();
+	void editCourseUI();
+
+	// admin campus info UI
+	void addRoomUI();
+	void editRoomUI();
+	void deleteRoomUI();
+	void displayWholeCampusUI();
+	void displayRoomStatusUI();
 	
 	// admin timetable UI
-	void createTimetable(); //TODO:
+	void createTimetableUI(); //TODO:
+	void editTimetableUI();
+	void deleteTimetableUI();
+	void createStudentGroupUI();
+	void deleteStudentGroupUI();
+	void editStudentGroupUI();
 
 
 	//studentUI

@@ -15,16 +15,18 @@ int main()
     bool runProgram = true;
     bool logout = false;
     int logoutStatus;
+    int adminChoice;
 
 
     UI userInterface;
     userInterface.loginMenu();
     while (runProgram == true) {
-        switch (userInterface.loginMenu()) {
+        switch (userInterface.getUserAccountType()) {
         case 1: {
             system("cls");
             userInterface.studentStaffLogin();
-             while (logout == false) {
+            logout = false;
+             while (!logout) {
                 userInterface.studentMenu();
                 cin >> logoutStatus;
                 if (logoutStatus == 2) logout = true;
@@ -36,8 +38,8 @@ int main()
         case 2: {
             system("cls");
             userInterface.adminLogin();
-            while (logout == false) {
-                int adminChoice = userInterface.adminMainMenu();
+            while (!logout) {
+                adminChoice = userInterface.adminMainMenu();
                 switch (adminChoice)
                 {
                 case 1: {

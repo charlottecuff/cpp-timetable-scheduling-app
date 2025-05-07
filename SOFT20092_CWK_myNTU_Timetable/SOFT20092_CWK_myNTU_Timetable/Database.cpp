@@ -296,7 +296,7 @@ bool Database::studentSearch(string studentID) {
 bool Database::editStudent(string studentID, string newFirstname, string newSurname, string newDOB, string newYear, string newCourse) {
     try {
         // Connect to MySQL
-        mysqlx::Session session("localhost", 33060, "root", "yourpassword", "COMP20121");
+        mysqlx::Session session("localhost", 33060, "user", "password", "COMP20121");
 
         // Get schema and table
         mysqlx::Schema db = session.getSchema("COMP20121");
@@ -324,7 +324,47 @@ bool Database::editStudent(string studentID, string newFirstname, string newSurn
         session.close();
     }
     catch (const mysqlx::Error& err) {
-        std::cerr << "MySQL error: " << err.what() << std::endl;
+        cerr << "MySQL error: " << err.what() <<endl;
+    }
+}
+bool Database::displayAllStudents() {
+    try {
+        // Connect to the MySQL database
+        mysqlx::Session session("localhost", 33060, "user", "password", "COMP20121");
+        mysqlx::Schema db = session.getSchema("COMP20121");
+        mysqlx::Table students = db.getTable("Students");
+
+        // Query to get all students
+        mysqlx::RowResult result = students
+            .select("account_id", "student_id", "firstname", "surname", "DOB", "year",
+                "course", "student_group")
+            .execute();
+
+        // Print the results
+        cout << "Available Students:\n";
+        for (mysqlx::Row row : result) {
+            int account_id = row[0].get<int>();
+            string student_id = row[1].get<string>();
+            string firstname = row[2].get<string>();
+            string surname = row[3].get<string>();
+            string DOB = row[4].get<string>();
+            string year = row[5].get<string>();
+            string course = row[6].get<string>();
+            //string studentGroup = row[7].get<string>();
+            cout << "ID: " << account_id <<
+                " | StudentID: " << student_id <<
+                " | Firstname: " << firstname <<
+                " | Surname: " << surname <<
+                " | DOB:" << DOB <<
+                " | year:" << year <<
+                " | course:" << course << endl;
+               // " | student_group:" << studentGroup << endl;
+        }
+
+        session.close();
+    }
+    catch (const mysqlx::Error& err) {
+        cerr << "MySQL Error: " << err.what() << std::endl;
     }
 }
 
@@ -357,9 +397,156 @@ bool Database::registerLecturer(string staffID, string firstname, string surname
         std::cerr << "Error: " << err.what() << std::endl;
     }
 }
+bool Database::displayAllStaff() {
+    try {
+        // Connect to the MySQL database
+        mysqlx::Session session("localhost", 33060, "user", "password", "COMP20121");
+        mysqlx::Schema db = session.getSchema("COMP20121");
+        mysqlx::Table lecturers = db.getTable("Lecturers");
 
-bool Database::getListOfCourse() {
+        // Query to get all staff
+        mysqlx::RowResult result = lecturers
+            .select("account_id", "staff_id", "firstname", "surname", "department", "email")
+            .execute();
 
+        // Print the results
+        cout << "Available Staff:\n";
+        for (mysqlx::Row row : result) {
+            int account_id = row[0].get<int>();
+            string staff_id = row[1].get<string>();
+            string firstname = row[2].get<string>();
+            string surname = row[3].get<string>();
+            string department = row[4].get<string>();
+            string email = row[5].get<string>();
+            cout << "ID: " << account_id <<
+                " | StaffID: " << staff_id <<
+                " | Firstname: " << firstname <<
+                " | Surname: " << surname <<
+                " | Department:" << department <<
+                " | Email:" << email << endl;
+        }
+
+        session.close();
+    }
+    catch (const mysqlx::Error& err) {
+        cerr << "MySQL Error: " << err.what() << std::endl;
+    }
+
+}
+bool Database::deleteStaff(string staffID) {
+    try {
+        //an updated way to excute SQL queries and connect to database using c++ connecter vesion 8+
+        // Connect to database
+        mysqlx::Session session("localhost", 33060, "user", "password");
+        mysqlx::Schema db = session.getSchema("COMP20121");
+
+        //finding the account_id using the student_id
+        mysqlx::Table lecturers = db.getTable("Lecturers");
+        auto result = lecturers.select("account_id")
+            .where("staff_id = :staffID")
+            .bind("staffID", staffID)
+            .execute();
+        if (result.count() == 0) {
+            std::cout << "Staff member not found." << endl;
+            return false;
+        }
+
+        int accountID = result.fetchOne()[0];
+
+
+        // removing from the user table 
+        db.getTable("Users")
+            .remove()
+            .where("account_id = :accountID")
+            .bind("accountID", accountID)
+            .execute();
+
+        std::cout << "User and associated staff record deleted successfully (CASCADE)." << endl;
+
+        session.close();
+        return true;
+    }
+    catch (const mysqlx::Error& err) {
+        std::cerr << "Error: " << err.what() << std::endl;
+    }
+}
+bool Database::editStaff(string staffID, string newFirstname, string newSurname, string newDepartment, string newEmail) {
+    try {
+        // Connect to MySQL
+        mysqlx::Session session("localhost", 33060, "user", "password", "COMP20121");
+
+        // Get schema and table
+        mysqlx::Schema db = session.getSchema("COMP20121");
+        mysqlx::Table students = db.getTable("Students");
+
+        // updateing the student infor
+        mysqlx::Result result = students
+            .update()
+            .set("firstname", newFirstname)
+            .set("surname", newSurname)
+            .set("department", newDepartment)
+            .set("email", newEmail)
+              .bind("id", staffID)
+            .execute();
+
+        if (result.getAffectedItemsCount() == 0) {
+            std::cout << "No staff member found with ID: " << staffID << std::endl;
+        }
+        else {
+            std::cout << "Student with ID " << staffID << " updated successfully." << std::endl;
+        }
+
+        session.close();
+    }
+    catch (const mysqlx::Error& err) {
+        std::cerr << "MySQL error: " << err.what() << std::endl;
+    }
+}
+
+
+int Database::getListOfCourses() {
+
+}
+bool Database::displayCourses() {
+    try {
+        // Connect to the MySQL database
+        mysqlx::Session session("localhost", 33060, "user", "password", "COMP20121");
+        mysqlx::Schema db = session.getSchema("COMP20121");
+        mysqlx::Table courses = db.getTable("Courses");
+
+        // Query to get all courses
+        mysqlx::RowResult result = courses
+            .select("course_id", "course_code", "course_name", "course_leader","module_1","module_2","module_3","module_4","module_5","module_6")
+            .execute();
+
+        // Print the results
+        cout << "Available Courses:\n";
+        for (mysqlx::Row row : result) {
+            int id = row[0].get<int>();
+            string code = row[1].get<string>();
+            string name = row[2].get<string>();
+            string courseLeader = row[4].get<string>();
+            string module1 = row[4].get<string>();
+            string module2 = row[5].get<string>();
+            string module3 = row[6].get<string>();
+            string module4 = row[7].get<string>();
+            string module5 = row[8].get<string>();
+            string module6 = row[9].get<string>();
+            cout << "ID: " << id << " | Code: " << code << " | Name: " << name <<
+                " | Course Leader : " << courseLeader <<
+                " | Module 1:" << module1 <<
+                " | Module 2:" << module2 <<
+                " | Module 3:" << module3 <<
+                " | Module 4:" << module4 <<
+                " | Module 5:" << module5 <<
+                " | Module 6:" << module6 << endl;
+        }
+
+        session.close();
+    }
+    catch (const mysqlx::Error& err) {
+        cerr << "MySQL Error: " << err.what() << std::endl;
+    }
 }
 bool Database::createCourse(string modules[6], string courseCode, string name, string courseLeader) {
     try {
@@ -382,6 +569,258 @@ bool Database::createCourse(string modules[6], string courseCode, string name, s
         std::cerr << "Error: " << err.what() << std::endl;
     }
 }
-bool Database::createTimetable() {
+int Database::getCourseID(string courseCode) {
+    try {
+        // Connect to MySQL
+        mysqlx::Session session("localhost", 33060, "root", "yourpassword", "COMP20121");
 
+        // Get schema and table
+        mysqlx::Schema db = session.getSchema("COMP20121");
+        mysqlx::Table courses = db.getTable("Course");
+
+        //finding the course_id using the course_code
+        auto result = courses.select("course_id")
+            .where("course_code = :courseCode") 
+            .bind("courseCode", courseCode)
+            .execute();
+        if (result.count() == 0) {
+            std::cout << "course not found." << endl;
+            return false;
+        }
+
+        int courseID = result.fetchOne()[0];
+
+        return courseID;
+    }
+    catch (const mysqlx::Error& err) {
+        std::cerr << "MySQL error: " << err.what() << std::endl;
+    }
 }
+bool Database::editCourse(int courseID, string newModules[6], string newCourseCode, string newName, string newCourseLeader) {
+    try{
+    // Connect to MySQL
+    mysqlx::Session session("localhost", 33060, "root", "yourpassword", "COMP20121");
+
+    // Get schema and table
+    mysqlx::Schema db = session.getSchema("COMP20121");
+    mysqlx::Table courses = db.getTable("Course");
+
+    // updateing the student infor
+    mysqlx::Result result = courses
+        .update()
+        .set("course_code", newCourseCode)
+        .set("course_name", newName)
+        .set("course_leader", newCourseLeader)
+        .set("module_1", newModules[0])
+        .set("modlue_2", newModules[1])
+        .set("modlue_3", newModules[2])
+        .set("modlue_4", newModules[3])
+        .set("modlue_5", newModules[4])
+        .set("modlue_6", newModules[5])
+        .where("course_id = :courseID")
+        .bind("courseID", courseID)
+        .execute();
+
+    if (result.getAffectedItemsCount() == 0) {
+        std::cout << "No course found with ID: " << courseID << std::endl;
+    }
+    else {
+        std::cout << "course with ID " << courseID << " updated successfully." << std::endl;
+    }
+
+    session.close();
+}
+catch (const mysqlx::Error& err) {
+    std::cerr << "MySQL error: " << err.what() << std::endl;
+}
+}
+bool Database::deleteCourse(string courseCode) {
+    try {
+        //an updated way to excute SQL queries and connect to database using c++ connecter vesion 8+
+        // Connect to database
+        mysqlx::Session session("localhost", 33060, "user", "password");
+        mysqlx::Schema db = session.getSchema("COMP20121");
+
+        mysqlx::Table courses = db.getTable("Courses");
+        auto result = courses.select("course_code")
+            .where("course_code = :courseCode") 
+            .bind("courseCode", courseCode)
+            .execute();
+        if (result.count() == 0) {
+            std::cout << "Course not found." << endl;
+            return false;
+        }
+
+       
+         db.getTable("Course")
+            .remove()
+            .where("course_code = :courseCode")
+            .bind("courseCode", courseCode)
+            .execute();
+
+        std::cout << "Course was successfully deleted" << endl;
+
+        session.close();
+        return true;
+    }
+    catch (const mysqlx::Error& err) {
+        std::cerr << "Error: " << err.what() << std::endl;
+    }
+}
+
+bool Database::addRoom(string roomNo, string building, string campusName, string roomType) {
+    try {
+        mysqlx::Session session("localhost", 33060, "user", "password");
+        mysqlx::Schema db = session.getSchema("COMP20121");
+
+        //inserting info into campus table in the database:
+        mysqlx::Table campus = db.getTable("Campus_info");
+        
+        campus.insert("room_no", "building", "campus", "room_type")
+            .values(roomNo, building, campusName, roomType)
+            .execute();
+
+        cout << "Room added successfully." << std::endl;
+        return true;
+
+    }
+    catch (const mysqlx::Error& err) {
+        std::cerr << "Error: " << err.what() << std::endl;
+    }
+}
+bool Database::getRoomID(string roomNo) {
+    try {
+        // Connect to MySQL
+        mysqlx::Session session("localhost", 33060, "root", "yourpassword", "COMP20121");
+
+        // Get schema and table
+        mysqlx::Schema db = session.getSchema("COMP20121");
+        mysqlx::Table campus = db.getTable("Campus_info");
+
+        //finding the room_id using the room_no
+        auto result = campus.select("room_id")
+            .where("room_no = :roomNo")
+            .bind("roomno", roomNo)
+            .execute();
+        if (result.count() == 0) {
+            std::cout << "room not found." << endl;
+            return false;
+        }
+
+        int roomID = result.fetchOne()[0];
+
+        return roomID;
+    }
+    catch (const mysqlx::Error& err) {
+        std::cerr << "MySQL error: " << err.what() << std::endl;
+    }
+}
+bool Database::editRoom(int roomID,string newRoomNo, string newBuilding, string newCampusName, string newRoomType) {
+    try {
+        mysqlx::Session session("localhost", 33060, "user", "password");
+        mysqlx::Schema db = session.getSchema("COMP20121");
+
+        //updating room info:
+        mysqlx::Table campus = db.getTable("Campus_info");
+        mysqlx::Result result = campus
+            .update()
+            .set("room_no",newRoomNo )
+            .set("building", newBuilding)
+            .set("campus", newCampusName)
+            .set("room_type", newRoomType)
+            .where("room_id = :roomID")
+            .bind("roomID", roomID)
+            .execute();
+
+        
+        cout << "Room edited successfully." << std::endl;
+        return true;
+
+    }
+    catch (const mysqlx::Error& err) {
+        std::cerr << "Error: " << err.what() << std::endl;
+    }
+}
+bool Database::deleteRoom(string roomNo) {
+    try {
+        mysqlx::Session session("localhost", 33060, "user", "password");
+        mysqlx::Schema db = session.getSchema("COMP20121");
+
+        //inserting info into campus table in the database:
+        mysqlx::Table campus = db.getTable("Campus_info");
+
+        cout << "Room deleted successfully." << std::endl;
+        return true;
+
+    }
+    catch (const mysqlx::Error& err) {
+        std::cerr << "Error: " << err.what() << std::endl;
+    }
+}
+bool Database::displayAllCampusInfo() {
+    try {
+        // Connect to the MySQL database
+        mysqlx::Session session("localhost", 33060, "user", "password", "COMP20121");
+        mysqlx::Schema db = session.getSchema("COMP20121");
+        mysqlx::Table campus = db.getTable("Campus_info");
+
+        // Query to get all campus
+        mysqlx::RowResult result = campus
+            .select("room_id", "room_no", "room_type", "building", "campus")
+            .execute();
+
+        // Print the results
+        cout << "Available Rooms on Campus:\n";
+        for (mysqlx::Row row : result) {
+            int id = row[0].get<int>();
+            string roomID = row[1].get<string>();
+            string roomNo = row[2].get<string>();
+            string roomType = row[4].get<string>();
+            string building = row[4].get<string>();
+            string campus = row[5].get<string>();
+              cout << "ID: " << id <<
+                " | Room No. : " << roomID << 
+                " | Room type : " << roomType <<
+                " | Building : " << building <<
+                " | Campus :" << campus << endl;
+        }
+
+        session.close();
+    }
+    catch (const mysqlx::Error& err) {
+        cerr << "MySQL Error: " << err.what() << std::endl;
+    }
+}
+bool Database::displayRoomStatus() {
+    try {
+        // Connect to the MySQL database
+        mysqlx::Session session("localhost", 33060, "user", "password", "COMP20121");
+        mysqlx::Schema db = session.getSchema("COMP20121");
+        mysqlx::Table roomStatus = db.getTable("Is_Occupied_Timetable");
+
+        // Query to get all courses
+        mysqlx::RowResult result = roomStatus
+            .select("room_id", "time_slot", "in_use")
+            .execute();
+
+        // Print the results
+        cout << "Available Rooms:\n";
+        for (mysqlx::Row row : result) {
+            int roomID = row[0].get<int>();
+            string timeSlot = row[1].get<string>();
+            string inUse = row[2].get<string>();
+             cout << "ID : " << roomID << 
+                " | Time Slot : " << timeSlot <<
+                " | In Use : " << inUse << endl;
+        }
+
+        session.close();
+    }
+    catch (const mysqlx::Error& err) {
+        cerr << "MySQL Error: " << err.what() << std::endl;
+    }
+}
+
+bool Database::createTimetable() {
+}
+

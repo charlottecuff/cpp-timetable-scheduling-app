@@ -8,6 +8,8 @@
 
 using namespace std;
 
+
+
 //default contructor that access private initialised varibles 
 Administrator::Administrator() {
 
@@ -16,17 +18,41 @@ Administrator::~Administrator() {
 
 }
 
-void Administrator::getStudents() {
+void Administrator::getAllStudents() {
+	Database db;
+	try {
+		db.displayAllStudents();
+	}
+	catch (exception e) {
+		cout << "unable to show all courses: " << e.what() << endl;
+	}
+}
+void Administrator::getAllStaff() {
+	Database db;
+	try {
+		db.displayAllStudents();
+	}
+	catch (exception e) {
+		cout << "unable to show all courses: " << e.what() << endl;
+	}
+}
+void Administrator::getAllCourses() {
+	Database db;
+	try {
+		db.displayCourses();
+	}
+	catch (exception e) {
+		cout << "unable to show all courses: " << e.what() << endl;
+	}
+}
+void Administrator::getAllCampusInfo() {
 
 }
-void Administrator::getStaff() {
 
-}
-void Administrator::getCourses() {
-
-}
-void Administrator::getCampusInfo() {
-
+int Administrator::getCourseID(string courseCode) {
+	Database db;
+	int courseID = db.getCourseID(courseCode);
+	return courseID;
 }
 
 void Administrator::login(string username, string password) {
@@ -55,11 +81,18 @@ void Administrator::enrollStudent( string firstname, string surname, string DOB,
 }
 void Administrator::searchStudent(string studentID) {
 	Database database;
+	HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
 
-	if (database.studentSearch(studentID))
+	if (database.studentSearch(studentID)) {
+		cout << endl;
+		SetConsoleTextAttribute(hConsole, 2); // changes text to red
 		cout << "[student found]" << endl;
-	else
+		SetConsoleTextAttribute(hConsole, 7); // changes text to white
+
+	}
+	else {
 		cout << "[unsuccessful] " << endl;
+	}
 
 
 }
@@ -95,7 +128,7 @@ string Administrator::assignStudentID() {
 	}
 
 	// Add the prefix 'S' to the random string
-	staffID = "S" + randString;
+	staffID = "N" + randString;
 	return staffID;
 }
 string Administrator::assignStaffEmail(string firstname, string surname) {
@@ -103,7 +136,7 @@ string Administrator::assignStaffEmail(string firstname, string surname) {
 	return email;
 }
 
-void Administrator::createCourse(string modules[6], string courseCode, string name, string courseLeader, string studentGroup) {
+void Administrator::createCourse(string modules[6], string courseCode, string name, string courseLeader) {
 	Database database;
 
 	if (database.createCourse(modules, courseCode, name, courseLeader))
@@ -112,14 +145,35 @@ void Administrator::createCourse(string modules[6], string courseCode, string na
 		cout << "[unsuccessful] " << endl;
 
 }
+void Administrator::editCourse(int courseID,string modules[6], string courseCode, string name, string courseLeader) {
+	Database database;
+	try {
+		database.editCourse(courseID, modules, courseCode, name, courseLeader);
+	}
+	catch (exception e) {
+		cerr << "unable to edit course " << e.what();
+	}
+
+}
+void Administrator::deleteCourse(string courseCode) {
+	Database database;
+	try {
+		database.deleteCourse(courseCode);
+	}
+	catch (exception e) {
+		cerr << " unable to delete course " << e.what();
+	}
+
+}
 
 void Administrator::registerLecturer(string staffID, string firstname, string surname, string department, string email) {
 	Database database;
-
-	if (database.registerLecturer(assignStaffID(), firstname, surname, department, email))
-		cout << "[successfully registered lecturer]" << endl;
-	else
-		cout << "[unsuccessful] " << endl;
+	try {
+		database.registerLecturer(assignStaffID(), firstname, surname, department, email);
+	}
+	catch (exception e) {
+		cerr << "unable to register staff memember: " << e.what() << endl;
+	}
 
 }
 string Administrator::assignStaffID() {
@@ -133,4 +187,75 @@ string Administrator::assignStaffID() {
 
 	// Add the prefix 'S' to the random string
 	return staffID = "S" + randString;
+}
+void Administrator::deleteStaff(string staffID) {
+	Database db;
+
+	try {
+		db.deleteStaff(staffID);
+	}
+	catch (exception e) {
+		cerr << "unable to delete staff account" << e.what() << endl;
+	}
+}
+void Administrator::editStaff(string staffID, string newFirstname, string newSurname, string newDepartment, string newEmail) {
+	Database db;
+	try {
+		db.editStaff(staffID,newFirstname, newSurname, newDepartment, newEmail);
+	}
+	catch (exception e) {
+		cerr << "unable to edit staff account" << e.what() << endl;
+	}
+}
+
+void Administrator::addRoom(string roomNo, string building, string campusName, string roomType) {
+	Database db;
+	try {
+		db.addRoom(roomNo,building, campusName,roomType);
+	}
+	catch (exception e) {
+		cerr << "unable to add room" << e.what() << endl;
+		
+	}
+
+}
+void Administrator::editRoom(string roomNo, string building, string campusName, string roomType) {
+	Database db;
+	try {
+
+	}
+	catch (exception e) {
+		cerr << "unable to edit room" << e.what() << endl;
+
+	}
+}
+void Administrator::deleteRoom(string roomNo) {
+	Database db;
+	try {
+
+	}
+	catch (exception e) {
+		cerr << "unable to delete room" << e.what() << endl;
+
+	}
+}
+void Administrator::displayWholeCampus() {
+	Database db;
+	try {
+
+	}
+	catch (exception e) {
+		cerr << "unable to display campus info" << e.what() << endl;
+
+	}
+}
+void Administrator::displayRoomstatus() {
+	Database db;
+	try {
+
+	}
+	catch (exception e) {
+		cerr << "unable to display room status" << e.what() << endl;
+
+	}
 }
