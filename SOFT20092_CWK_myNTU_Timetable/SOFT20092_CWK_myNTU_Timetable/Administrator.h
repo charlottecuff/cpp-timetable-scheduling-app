@@ -29,7 +29,7 @@ public:
     void searchStudent(string studentID);
     void deleteStudent(string studentID);
     void editStudent(string studentID, string firstname, string surname, string DOB, string year, string course);
-    void createStudentGroup(string name);
+    void createStudentGroup(string name); //creates a student_group_(insert letter)
     void assignStudentToGroup(string student_id, string firstname, string surname, string course_code);
 
     void registerLecturer(string staffID, string firstname, string surname, string department, string email);

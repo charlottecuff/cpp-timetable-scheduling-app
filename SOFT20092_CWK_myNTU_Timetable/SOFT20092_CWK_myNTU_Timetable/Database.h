@@ -46,7 +46,15 @@ public:
 	bool displayAllCampusInfo();
 	bool displayRoomStatus();
 
-	bool createTimetable();
+	bool createStudentGroup(string letter);
+	bool assignStudentToGroup(string tableName,string studentID, string firstname, string surname, string courseCode, string studentGroup);
+
+	bool createTimetable(string studentGroup, string classType, string moduleName, string lecturer, string campus, string building, string roomCode, string roomType, string timeSlot, string day);
+	bool editTimetable();
+	bool deleteTimetable();
+	bool displayTimetable();
+	
+	bool searchTimetable();
 };
 
 

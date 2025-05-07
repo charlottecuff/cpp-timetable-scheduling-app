@@ -106,9 +106,6 @@ void Administrator::editStudent(string studentID, string firstname, string surna
 
 
 }
-void Administrator::createStudentGroup(string name) {
-
-}
 void Administrator::deleteStudent(string studentID) {
 	Database database;
 
@@ -222,7 +219,7 @@ void Administrator::addRoom(string roomNo, string building, string campusName, s
 void Administrator::editRoom(string roomNo, string building, string campusName, string roomType) {
 	Database db;
 	try {
-
+		db.editRoom(db.getRoomID(roomNo), roomNo, building, campusName, roomType);
 	}
 	catch (exception e) {
 		cerr << "unable to edit room" << e.what() << endl;
@@ -232,7 +229,7 @@ void Administrator::editRoom(string roomNo, string building, string campusName, 
 void Administrator::deleteRoom(string roomNo) {
 	Database db;
 	try {
-
+		db.deleteRoom(roomNo);
 	}
 	catch (exception e) {
 		cerr << "unable to delete room" << e.what() << endl;
@@ -242,7 +239,7 @@ void Administrator::deleteRoom(string roomNo) {
 void Administrator::displayWholeCampus() {
 	Database db;
 	try {
-
+		db.displayAllCampusInfo();
 	}
 	catch (exception e) {
 		cerr << "unable to display campus info" << e.what() << endl;
@@ -252,10 +249,31 @@ void Administrator::displayWholeCampus() {
 void Administrator::displayRoomstatus() {
 	Database db;
 	try {
-
+		db.displayRoomStatus();
 	}
 	catch (exception e) {
 		cerr << "unable to display room status" << e.what() << endl;
+
+	}
+}
+
+void Administrator::createStudentGroup(string name) {
+	Database db;
+	try {
+		
+	}
+	catch (exception e) {
+		cerr << "unable to create student group" << e.what() << endl;
+
+	}
+}
+void Administrator::assignStudentToGroup(string student_id, string firstname, string surname, string course_code) {
+	Database db;
+	try {
+
+	}
+	catch (exception e) {
+		cerr << "unable to assign student to group" << e.what() << endl;
 
 	}
 }

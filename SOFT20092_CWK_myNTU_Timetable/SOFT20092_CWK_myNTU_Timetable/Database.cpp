@@ -821,6 +821,95 @@ bool Database::displayRoomStatus() {
     }
 }
 
-bool Database::createTimetable() {
+bool Database::createStudentGroup(string letter) {
+    try {
+        // Connect to the database
+        mysqlx::Session session("localhost", 33060, "user", "password");
+        mysqlx::Schema db = session.getSchema("COMP20121");
+
+        // Dynamically create the table name
+        string tableName = "Student_group_" + letter;
+
+        // Define the SQL query to create the table
+        string createQuery = "CREATE TABLE " + tableName + " ("
+            "student_id VARCHAR(100) NULL, "
+            "firstname VARCHAR(100) NULL, "
+            "surname VARCHAR(100) NULL, "
+            "course_code VARCHAR(100) NULL,"
+            "student_group VARCHAR(100) NULL";
+
+        // Execute the query to create the table
+        session.sql(createQuery).execute();
+
+        cout << "Table " << tableName << " created successfully." << endl;
+        return true;
+    }
+    catch (const mysqlx::Error& err) {
+        cerr << "MySQL Error: " << err.what() << endl;
+        return false;
+    }
+}
+bool Database::assignStudentToGroup(string tableName,string studentID, string firstname, string surname, string courseCode, string studentGroup) {
+    try {
+        mysqlx::Session session("localhost", 33060, "user", "password");
+        mysqlx::Schema db = session.getSchema("COMP20121");
+
+        //inserting info into campus table in the database:
+        mysqlx::Table campus = db.getTable(tableName);
+
+        campus.insert("student_id", "firstName", "surname", "student_group")
+            .values(studentID, firstname, surname, studentGroup)
+            .execute();
+
+        cout << "student added successfully." << std::endl;
+        return true;
+
+    }
+    catch (const mysqlx::Error& err) {
+        std::cerr << "Error: " << err.what() << std::endl;
+    }
 }
 
+bool Database::createTimetable(string studentGroup, string classType, string moduleName, string lecturer, string campus, string building, string roomCode, string roomType, string timeSlot, string day) {
+    try {
+        // Connect to the database
+        mysqlx::Session session("localhost", 33060, "user", "password");
+        mysqlx::Schema db = session.getSchema("COMP20121");
+
+        // Dynamically create the table name
+        string tableName = "TimeTable_" + studentGroup;
+
+        // Define the SQL query to create the table
+        string createQuery = "CREATE TABLE " + tableName + " ("
+            "class_type VARCHAR(100) NULL, "
+            "module VARCHAR(100) NULL, "
+            "lecturer VARCHAR(100) NULL, "
+            "campus VARCHAR(100) NULL,"
+            "building VARCHAR(100) NULL,"
+            "room_code VARCHAR(100) NULL,"
+            "room_type VARCHAR(100) NULL,"
+            "time_slot VARCHAR(100) NULL,"
+            "day VARCHAR(100) NULL";
+
+        // Execute the query to create the table
+        session.sql(createQuery).execute();
+
+        //inserting timetable
+        mysqlx::Table timetable = db.getTable(tableName);
+
+        timetable.insert("class_type", "module", "lecturer", "campus","building","room_code","room_type","time_slot","day")
+            .values(classType, moduleName, lecturer, campus,building, roomCode, roomType, timeSlot, day)
+            .execute();
+
+
+        cout << "Table " << tableName << " created successfully." << endl;
+        return true;
+    }
+    catch (const mysqlx::Error& err) {
+        cerr << "MySQL Error: " << err.what() << endl;
+        return false;
+    }
+}
+bool Database::displayTimetable() {
+
+}
