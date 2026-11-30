@@ -1,0 +1,30 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+*.vsidx
+ipch/
+
+# Build output
+x64/
+x86/
+Debug/
+Release/
+*.obj
+*.pdb
+*.ipdb
+*.iobj
+*.ilk
+*.exe
+*.dll
+*.lib
+*.tlog
+*.log
+*.recipe
+
+# Archives and OS files
+*.zip
+.DS_Store
+Thumbs.db
